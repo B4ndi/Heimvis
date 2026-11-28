@@ -4,8 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Personvernerklæring – Heimvis</title>
-<meta name="description" content="Heimvis er appen for bokollektivet: oppslag, avstemninger, handleliste, kalender og vaskeliste.">
+<meta name="description" content="Hvilke opplysninger Heimvis lagrer, hvorfor, hvem som ser dem, og hvordan du laster ned eller sletter dataene dine.">
+<meta name="theme-color" content="#2A7F5F">
 <link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://heimvis.no/personvern/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heimvis">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:title" content="Personvernerklæring – Heimvis">
+<meta property="og:description" content="Hvilke opplysninger Heimvis lagrer, hvorfor, hvem som ser dem, og hvordan du laster ned eller sletter dataene dine.">
+<meta property="og:url" content="https://heimvis.no/personvern/">
+<meta property="og:image" content="https://heimvis.no/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Heimvis – bokollektivet, samlet på ett sted">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -16,11 +30,11 @@
 </header>
 </div>
 <main class="wrap narrow page">
-<!-- UTKAST: fyll inn behandlingsansvarlig og databehandlere før lansering (ROADMAP 1.4). Hold i synk med src/app/personvern.tsx. -->
+<!-- Hold i synk med src/app/personvern.tsx. Oppdater databehandlerlisten når Resend (e-post) eller annet tas i bruk. -->
 <h1>Personvernerklæring</h1>
-<p class="meta">Sist oppdatert: [dato]</p>
+<p class="meta">Sist oppdatert: 28. november 2026</p>
 <h2>Hvem er behandlingsansvarlig?</h2>
-<p>Heimvis drives av Bendik Wise som privatperson, som er behandlingsansvarlig. Kontakt: <a href="mailto:support@heimvis.no">support@heimvis.no</a>. Spørsmål om personvern kan rettes hit.</p>
+<p>Heimvis drives av Bendik Wise som privatperson, som er behandlingsansvarlig. Kontakt: <!--email_off--><a href="mailto:support@heimvis.no">support@heimvis.no</a><!--/email_off-->. Spørsmål om personvern kan rettes hit.</p>
 <h2>Hvilke opplysninger lagrer vi?</h2>
 <p>E-postadresse (for innlogging), visningsnavn, eventuelt profilbilde, og innholdet du selv legger inn i husstanden: oppslag, kommentarer, stemmer, handlelister, hendelser og oppgaver, samt rapporter du sender og hvem du har blokkert. Vi lagrer ikke passord, posisjon, kontakter eller annen informasjon fra telefonen.</p>
 <h2>Hvorfor?</h2>
@@ -28,7 +42,14 @@
 <h2>Hvem ser dataene?</h2>
 <p>Kun aktive medlemmer av husstanden din ser innholdet i husstanden. I anonyme avstemninger ser ingen andre hva du har stemt. Tilgangen håndheves i databasen, ikke bare i appen.</p>
 <h2>Databehandlere</h2>
-<p>[Supabase (database og innlogging, EU), Resend (e-post), Expo (appoppdateringer), Sentry (feilrapporter) – med overføringsgrunnlag.]</p>
+<p>Vi bruker disse leverandørene for å drive tjenesten. De behandler opplysninger bare på våre vegne:</p>
+<ul>
+<li><strong>Supabase</strong>: database, innlogging, innloggingskoder på e-post og lagring av profilbilder. Dataene ligger i et datasenter i EU/EØS.</li>
+<li><strong>Expo</strong>: leverer oppdateringer av appen. Ser IP-adressen og app-/enhetsversjonen din når appen ser etter oppdateringer, men ikke innholdet ditt.</li>
+<li><strong>Cloudflare</strong>: driver nettsiden heimvis.no og videresender e-post til support@heimvis.no.</li>
+<li><strong>Google (Gmail)</strong>: e-post du sender til oss, havner i vår innboks hos Google.</li>
+</ul>
+<p>Supabase, Expo, Cloudflare og Google er amerikanske selskaper. Der opplysninger kan overføres til USA, skjer det med EU-kommisjonens standardkontraktsklausuler eller EU–US Data Privacy Framework som grunnlag (GDPR art. 45/46).</p>
 <h2>Hvor lagres dataene?</h2>
 <p>Hos Supabase i et datasenter i EU/EØS. All trafikk er kryptert (TLS), og innloggingsøkten er kryptert på telefonen din.</p>
 <h2>Hvor lenge?</h2>

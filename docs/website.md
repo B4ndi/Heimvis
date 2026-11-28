@@ -1,11 +1,17 @@
 # heimvis.no
 
-Static website (no build step, no JavaScript) served by **Cloudflare Pages**.
+Static website in `site/` (no build step, no JavaScript) served by **Cloudflare Pages**. This file lives outside `site/` so Pages does not publish it.
 
 Pages: home, `/personvern/` (privacy), `/vilkar/` (terms), `/support/`, `/.well-known/security.txt`.
 
 Universal links: `/.well-known/apple-app-site-association` (served as `application/json` by `_headers`) lets the iOS app open `https://heimvis.no/bli-med/CODE`. Without the app, `_redirects` rewrites those URLs to the fallback page `/bli-med/` (noindex, not cached). The AASA must be served from the apex without redirects.
 Security headers are in `_headers` (strict CSP, HSTS, no framing).
+
+Cloudflare rewrites HTML on the way out unless told not to. The CSP blocks the scripts it injects, so:
+- Every `mailto:` link is wrapped in `<!--email_off-->…<!--/email_off-->`. Without it, Email Address Obfuscation replaces the address with "[email protected]" and the decoder script is blocked. Keep the wrapper on new addresses, or turn the feature off (Security → Settings → Email Address Obfuscation).
+- Turn off automatic Web Analytics for the zone (Analytics & Logs → Web Analytics); the site promises no tracking and the beacon is blocked anyway.
+
+Link previews use `og.jpg` (1200×630); iOS home-screen icon is `apple-touch-icon.png`.
 
 ## Setup (once)
 
@@ -20,7 +26,6 @@ Security headers are in `_headers` (strict CSP, HSTS, no framing).
 
 ## Before App Store submission
 
-- Fill in the `[...]` placeholders in `personvern/` and `vilkar/` (ROADMAP 1.4, 1.5). Keep the privacy text in sync with `src/app/personvern.tsx`.
-- Make `support@heimvis.no` and `security@heimvis.no` real mailboxes.
+- Keep the privacy text in sync with `src/app/personvern.tsx`, and add Resend to the processor list when it is set up.
 - Renew `Expires` in `security.txt` before it lapses.
 - Android App Links: add `.well-known/assetlinks.json` (needs the Play signing certificate fingerprint).
