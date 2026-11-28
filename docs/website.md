@@ -8,7 +8,7 @@ Universal links: `/.well-known/apple-app-site-association` (served as `applicati
 Security headers are in `_headers` (strict CSP, HSTS, no framing).
 
 Cloudflare rewrites HTML on the way out unless told not to. The CSP blocks the scripts it injects, so:
-- Every `mailto:` link is wrapped in `<!--email_off-->…<!--/email_off-->`. Without it, Email Address Obfuscation replaces the address with "[email protected]" and the decoder script is blocked. Keep the wrapper on new addresses, or turn the feature off (Security → Settings → Email Address Obfuscation).
+- Every e-mail address (link or plain text) is wrapped in `<!--email_off-->…<!--/email_off-->`. Without it, Email Address Obfuscation replaces the address with "[email protected]" and the decoder script is blocked. Keep the wrapper on new addresses, or turn the feature off (Security → Settings → Email Address Obfuscation).
 - Turn off automatic Web Analytics for the zone (Analytics & Logs → Web Analytics); the site promises no tracking and the beacon is blocked anyway.
 
 Link previews use `og.jpg` (1200×630); iOS home-screen icon is `apple-touch-icon.png`.
