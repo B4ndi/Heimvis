@@ -2,6 +2,7 @@ import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
+import { DateField } from '@/components/DateTimeFields';
 import { Button, Card, Chip, ErrorText, Input, Loading, Screen, Txt } from '@/components/ui';
 import { useChore, useChoreMutations } from '@/features/chores';
 import { t } from '@/i18n';
@@ -52,7 +53,7 @@ function Form({ existing }: { existing?: Chore }) {
       <Stack.Screen options={{ title: existing ? t.chores.editTitle : t.chores.new }} />
       <Card style={{ gap: 14 }}>
         <Input label={t.chores.title} value={title} onChangeText={setTitle} maxLength={100} />
-        <Input label={t.chores.nextDue} value={due} onChangeText={setDue} maxLength={10} keyboardType="numbers-and-punctuation" />
+        <DateField label={t.chores.nextDue} value={due} onChange={setDue} />
       </Card>
       <Card style={{ gap: 10 }}>
         <Txt variant="label">{t.chores.recurrence}</Txt>

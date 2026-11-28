@@ -1,27 +1,16 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
-import { Button, Card, ErrorText, Input, Loading, Row, Screen, Txt, useFeatureColors, type IconName } from '@/components/ui';
+import { TripCard } from '@/components/TripCard';
+import { Button, Card, ErrorText, Input, Loading, Screen, Txt } from '@/components/ui';
 import { useEvent } from '@/features/calendar';
-import { TransitError, useTransitRoute, type Leg, type Mode, type Trip } from '@/features/transit';
+import { TransitError, useTransitRoute } from '@/features/transit';
 import { t } from '@/i18n';
 import { fmt } from '@/lib/dates';
 import { userMessage } from '@/lib/errors';
 import { useHousehold } from '@/providers/HouseholdProvider';
 
-const ICONS: Record<Mode, IconName> = {
-  foot: 'walk-outline',
-  bus: 'bus-outline',
-  coach: 'bus-outline',
-  tram: 'train-outline',
-  rail: 'train-outline',
-  metro: 'subway-outline',
-  water: 'boat-outline',
-  air: 'airplane-outline',
-  other: 'navigate-outline',
-};
 
 /** Public transport to an event's location (?id=…), from the household address or a typed one. */
 export default function Route() {
@@ -82,8 +71,8 @@ export default function Route() {
             {(route.data.arriveBy ? t.transit.arriveBy : t.transit.leaveAfter)(fmt.time(route.data.time))}
           </Txt>
           {route.data.trips.length === 0 ? <Txt variant="muted">{t.transit.noTrips}</Txt> : null}
-          {route.data.trips.map((trip) => (
-            <TripCard key={`${trip.start}-${trip.end}-${trip.legs.length}`} trip={trip} />
+          {route.data.trips.map((trip, i) => (
+            <TripCard key={`${trip.start}-${trip.end}-${trip.legs.length}`} trip={trip} initiallyOpen={i === 0} />
           ))}
           <Txt variant="small" style={{ textAlign: 'center' }}>
             {t.transit.attribution}
@@ -108,61 +97,4 @@ function transitMessage(err: unknown): string {
     case 'upstream':
       return t.transit.unavailable;
   }
-}
-
-function TripCard({ trip }: { trip: Trip }) {
-  const f = useFeatureColors('calendar');
-  return (
-    <Card style={{ gap: 10 }}>
-      <Row style={{ justifyContent: 'space-between' }}>
-        <Txt variant="heading">
-          {fmt.time(trip.start)}–{fmt.time(trip.end)}
-        </Txt>
-        <Txt style={{ color: f.fg, fontWeight: '700' }}>{t.transit.minutes(trip.minutes)}</Txt>
-      </Row>
-      <Row style={{ flexWrap: 'wrap', gap: 6 }}>
-        {trip.legs.map((leg, i) => (
-          <LegChip key={i} leg={leg} />
-        ))}
-      </Row>
-      <View style={{ gap: 4 }}>
-        {trip.legs.map((leg, i) => (
-          <Txt key={i} variant="small">
-            {leg.mode === 'foot'
-              ? t.transit.walkTo(leg.to, leg.minutes)
-              : t.transit.take(
-                  [t.transit.modes[leg.mode], leg.line].filter(Boolean).join(' '),
-                  leg.towards,
-                  leg.from,
-                  fmt.time(leg.start),
-                )}
-          </Txt>
-        ))}
-      </View>
-    </Card>
-  );
-}
-
-function LegChip({ leg }: { leg: Leg }) {
-  const f = useFeatureColors('calendar');
-  const text = leg.mode === 'foot' ? `${leg.minutes}` : (leg.line ?? t.transit.modes[leg.mode]);
-  const label = leg.mode === 'foot' ? t.transit.walk(leg.minutes) : `${t.transit.modes[leg.mode]} ${leg.line ?? ''}`.trim();
-  return (
-    <View
-      aria-label={label}
-      style={{
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 4,
-        paddingHorizontal: 8,
-        paddingVertical: 4,
-        borderRadius: 999,
-        backgroundColor: leg.mode === 'foot' ? 'transparent' : f.bg,
-        borderWidth: leg.mode === 'foot' ? 1 : 0,
-        borderColor: f.bg,
-      }}>
-      <Ionicons name={ICONS[leg.mode]} size={14} color={f.fg} />
-      <Txt style={{ color: f.fg, fontWeight: '700', fontSize: 13 }}>{text}</Txt>
-    </View>
-  );
 }
