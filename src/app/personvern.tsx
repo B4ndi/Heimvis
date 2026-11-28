@@ -1,10 +1,10 @@
 import { Screen, Txt } from '@/components/ui';
 
-// Utkast. Fyll inn behandlingsansvarlig og kontaktadresse før lansering.
+// Hold i synk med site/personvern/index.html (https://heimvis.no/personvern/).
 const SECTIONS: [string, string][] = [
   [
     'Hvem er behandlingsansvarlig?',
-    'Heimvis drives av [navn / organisasjon]. Kontakt: [e-post]. Spørsmål om personvern kan rettes hit.',
+    'Heimvis drives av Bendik Wise som privatperson, som er behandlingsansvarlig. Kontakt: support@heimvis.no. Spørsmål om personvern kan rettes hit.',
   ],
   [
     'Hvilke opplysninger lagrer vi?',
@@ -19,6 +19,10 @@ const SECTIONS: [string, string][] = [
     'Kun aktive medlemmer av husstanden din ser innholdet i husstanden. I anonyme avstemninger ser ingen andre hva du har stemt. Tilgangen håndheves i databasen, ikke bare i appen.',
   ],
   [
+    'Databehandlere',
+    'Supabase (database, innlogging, innloggingskoder på e-post og profilbilder, i EU/EØS), Expo (appoppdateringer: ser IP-adresse og app-/enhetsversjon, ikke innholdet ditt), Cloudflare (nettsiden og videresending av e-post til support@heimvis.no) og Google (vår e-postinnboks). Dette er amerikanske selskaper. Eventuell overføring til USA skjer med EU-kommisjonens standardkontraktsklausuler eller EU–US Data Privacy Framework som grunnlag.',
+  ],
+  [
     'Hvor lagres dataene?',
     'Hos Supabase i et datasenter i EU/EØS. All trafikk er kryptert (TLS), og innloggingsøkten er kryptert på telefonen din.',
   ],
@@ -26,6 +30,7 @@ const SECTIONS: [string, string][] = [
     'Hvor lenge?',
     'Til du sletter kontoen. Avkryssede handlevarer, fullførte oppgaver og behandlede rapporter slettes automatisk etter 12 måneder, logger etter 24 måneder.',
   ],
+  ['Aldersgrense', 'Du må være minst 13 år for å bruke Heimvis.'],
   [
     'Dine rettigheter',
     'Du kan når som helst laste ned dataene dine og slette kontoen under Innstillinger → Personvern. Du kan også klage til Datatilsynet (datatilsynet.no).',
