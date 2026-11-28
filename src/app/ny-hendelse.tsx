@@ -2,6 +2,7 @@ import { addHours, endOfDay, parseISO, startOfDay } from 'date-fns';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 
+import { DateField, TimeField } from '@/components/DateTimeFields';
 import { Button, Card, ErrorText, Input, Loading, Row, Screen, Toggle } from '@/components/ui';
 import { useEvent, useEventMutations } from '@/features/calendar';
 import { t } from '@/i18n';
@@ -56,12 +57,23 @@ function Form({ existing, date }: { existing?: CalendarEvent; date?: string }) {
       <Stack.Screen options={{ title: existing ? t.calendar.editTitle : t.calendar.new }} />
       <Card style={{ gap: 14 }}>
         <Input label={t.calendar.title} value={title} onChangeText={setTitle} maxLength={120} />
-        <Input label={t.calendar.date} value={day} onChangeText={setDay} maxLength={10} keyboardType="numbers-and-punctuation" />
+        <DateField label={t.calendar.date} value={day} onChange={setDay} />
         <Toggle label={t.calendar.allDay} value={allDay} onChange={setAllDay} />
         {!allDay ? (
           <Row style={{ gap: 12 }}>
-            <Input label={t.calendar.start} value={from} onChangeText={setFrom} maxLength={5} containerStyle={{ flex: 1 }} />
-            <Input label={t.calendar.end} value={to} onChangeText={setTo} maxLength={5} containerStyle={{ flex: 1 }} />
+            <TimeField
+              label={t.calendar.start}
+              value={from}
+              onChange={(v) => {
+                // keep the same length when the start moves past the end
+                const s = parseLocal(day, v);
+                const e = parseLocal(day, to);
+                const os = parseLocal(day, from);
+                if (s && e && os && s >= e) setTo(fmt.hhmm(new Date(s.getTime() + (e.getTime() - os.getTime() > 0 ? e.getTime() - os.getTime() : 3600_000))));
+                setFrom(v);
+              }}
+            />
+            <TimeField label={t.calendar.end} value={to} onChange={setTo} />
           </Row>
         ) : null}
       </Card>
