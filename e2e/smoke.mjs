@@ -109,7 +109,9 @@ try {
   await bjorn.getByRole('button', { name: '❤️', exact: true }).click();
   await anne.getByRole('button', { name: /^❤️ 1\./ }).waitFor({ timeout: 10000 });
   check(true, 'reaction shows up for Anne (realtime)');
-  await anne.getByRole('button', { name: 'Rediger', exact: true }).last().click(); // last = the active tab's
+  // edit, pin and delete live in the post's one "…" menu
+  await visible(anne.getByRole('button', { name: 'Flere valg: deg', exact: true })).click();
+  await anne.getByRole('button', { name: 'Rediger', exact: true }).last().click();
   await anne.getByLabel('Rediger oppslag', { exact: true }).fill('Husmøte søndag kl. 19!');
   await anne.getByRole('button', { name: 'Lagre', exact: true }).click();
   await visible(bjorn.getByText('Husmøte søndag kl. 19!')).waitFor({ timeout: 10000 });
@@ -133,7 +135,7 @@ try {
 
   // --- Avstemning (anonymous)
   await tab(anne, 'Avstemning');
-  await anne.getByRole('button', { name: 'Ny avstemning', exact: true }).click();
+  await anne.getByRole('button', { name: 'Ny avstemning', exact: true }).first().click() // header +; the empty state has one too;
   await anne.getByLabel('Spørsmål', { exact: true }).fill('Skal vi kjøpe ny sofa?');
   await anne.getByLabel('Alternativ 1', { exact: true }).fill('Ja');
   await anne.getByLabel('Alternativ 2', { exact: true }).fill('Nei');
@@ -163,7 +165,7 @@ try {
 
   // --- Vaskeliste
   await tab(anne, 'Vaskeliste');
-  await anne.getByRole('button', { name: 'Ny oppgave', exact: true }).click();
+  await anne.getByRole('button', { name: 'Ny oppgave', exact: true }).first().click();
   await anne.getByLabel('Oppgave', { exact: true }).fill('Vaske bad');
   await anne.getByRole('button', { name: 'Opprett', exact: true }).click();
   await visible(anne.getByText('Din tur!')).waitFor();
@@ -182,9 +184,9 @@ try {
 
   // --- Dates are DD.MM.YYYY; chores called "Zoot" get the cloud card (easter egg)
   await tab(anne, 'Vaskeliste');
-  await anne.getByRole('button', { name: 'Ny oppgave', exact: true }).click();
-  const due = await anne.getByLabel('Neste frist (DD.MM.ÅÅÅÅ)', { exact: true }).inputValue();
-  check(/^\d{2}\.\d{2}\.\d{4}$/.test(due), `date fields use DD.MM.YYYY (${due})`);
+  await anne.getByRole('button', { name: 'Ny oppgave', exact: true }).first().click();
+  // the due date is a picker now (it says "I dag"); the card still shows DD.MM.YYYY
+  const due = /Frist \d{2}\.\d{2}\.\d{4}/;
   await anne.getByLabel('Oppgave', { exact: true }).fill('Zoot');
   await anne.getByRole('button', { name: 'Opprett', exact: true }).click();
   await visible(anne.getByText('☁️', { exact: true })).waitFor({ timeout: 10000 });

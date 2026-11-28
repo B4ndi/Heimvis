@@ -18,7 +18,8 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Colors, FeatureColors, Radius, Shadow, Spacing, type Feature, type Palette } from '@/constants/theme';
+import { OwlMark } from '@/components/Owl';
+import { Brand, Colors, Display, FeatureColors, Radius, Shadow, Spacing, type Feature, type Palette } from '@/constants/theme';
 import { t } from '@/i18n';
 
 export type IconName = ComponentProps<typeof Ionicons>['name'];
@@ -51,7 +52,8 @@ export function Txt({ variant = 'body', style, ...rest }: TextProps & { variant?
 
 const txt = StyleSheet.create({
   body: { fontSize: 16, lineHeight: 23 },
-  title: { fontSize: 30, lineHeight: 36, fontWeight: '700', letterSpacing: -0.5 },
+  // the display face carries its own weight; a fontWeight here makes Android fall back to the system font
+  title: { fontSize: 30, lineHeight: 36, fontFamily: Display, letterSpacing: -0.6 },
   heading: { fontSize: 17, lineHeight: 23, fontWeight: '600' },
   label: { fontSize: 12, lineHeight: 16, fontWeight: '600', letterSpacing: 0.6, textTransform: 'uppercase' },
   small: { fontSize: 13, lineHeight: 18 },
@@ -95,7 +97,11 @@ export function Screen({
   );
 }
 
-/** Coloured header at the top of each tab: icon, title, subtitle and a slot on the right. */
+/**
+ * Header at the top of each tab: a "lit window" in the tab's colour, the title
+ * in the display face, a subtitle and a slot on the right. No tinted card, so the
+ * content (not the chrome) carries the colour.
+ */
 export function FeatureHeader({
   icon,
   title,
@@ -109,12 +115,12 @@ export function FeatureHeader({
 }) {
   const f = useFeature();
   return (
-    <View style={[styles.header, { backgroundColor: f.bg }]}>
+    <View style={styles.header}>
       <View style={[styles.headerIcon, { backgroundColor: f.fg }]}>
-        <Ionicons name={icon} size={22} color={f.onFg} />
+        <Ionicons name={icon} size={21} color={f.onFg} />
       </View>
       <View style={{ flex: 1 }}>
-        <Txt variant="title" style={{ fontSize: 25, lineHeight: 30 }} role="heading" numberOfLines={1}>
+        <Txt variant="title" style={{ fontSize: 28, lineHeight: 33 }} role="heading" numberOfLines={1}>
           {title}
         </Txt>
         {subtitle ? (
@@ -124,6 +130,38 @@ export function FeatureHeader({
         ) : null}
       </View>
       {right}
+    </View>
+  );
+}
+
+/**
+ * The home screen's header: the owl house on night blue, a greeting in the
+ * display face and a one-line summary of what is waiting for you.
+ */
+export function BrandHeader({ title, subtitle, status, right }: { title: string; subtitle?: string; status?: string; right?: ReactNode }) {
+  return (
+    <View style={[styles.brandHeader, { backgroundColor: Brand.night }]}>
+      <Row style={{ gap: Spacing.md }}>
+        <OwlMark size={46} />
+        <View style={{ flex: 1 }}>
+          <Text style={[txt.title, { color: '#FFFFFF', fontSize: 27, lineHeight: 32 }]} role="heading" numberOfLines={1}>
+            {title}
+          </Text>
+          {subtitle ? (
+            <Text style={{ color: '#C9CFDC', fontSize: 14, lineHeight: 19 }} numberOfLines={1}>
+              {subtitle}
+            </Text>
+          ) : null}
+        </View>
+        {/* things on the night card (your avatar) take the gold */}
+        <FeatureCtx.Provider value="brand">{right}</FeatureCtx.Provider>
+      </Row>
+      {status ? (
+        <View style={styles.brandStatus}>
+          <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: Brand.gold }} />
+          <Text style={{ color: '#FFFFFF', fontSize: 15, lineHeight: 20, fontWeight: '600', flexShrink: 1 }}>{status}</Text>
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -295,18 +333,44 @@ export function Chip({ label, selected, onPress }: { label: string; selected: bo
   );
 }
 
-export function Empty({ text, icon }: { text: string; icon?: IconName }) {
+/**
+ * Empty state. Without an icon it shows the sleeping owl (nothing to do here);
+ * `action` adds one button that gets you going.
+ */
+export function Empty({
+  text,
+  icon,
+  title,
+  action,
+}: {
+  text: string;
+  icon?: IconName;
+  title?: string;
+  action?: { label: string; onPress: () => void; icon?: IconName };
+}) {
   const f = useFeature();
   return (
-    <View style={{ paddingVertical: Spacing.xxl, alignItems: 'center', gap: Spacing.md }}>
+    <View style={{ paddingVertical: Spacing.xxl, paddingHorizontal: Spacing.lg, alignItems: 'center', gap: Spacing.md }}>
       {icon ? (
         <View style={[styles.emptyIcon, { backgroundColor: f.bg }]}>
           <Ionicons name={icon} size={28} color={f.fg} />
         </View>
+      ) : (
+        <OwlMark size={64} mood="sleepy" />
+      )}
+      {title ? (
+        <Txt variant="title" style={{ fontSize: 21, lineHeight: 26, textAlign: 'center' }}>
+          {title}
+        </Txt>
       ) : null}
-      <Txt variant="muted" style={{ textAlign: 'center' }}>
+      <Txt variant="muted" style={{ textAlign: 'center', maxWidth: 320 }}>
         {text}
       </Txt>
+      {action ? (
+        <View style={{ marginTop: Spacing.xs }}>
+          <Button title={action.label} icon={action.icon} onPress={action.onPress} small />
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -389,14 +453,18 @@ export function Row({ children, style }: { children: ReactNode; style?: StylePro
 
 export const styles = StyleSheet.create({
   screen: { paddingHorizontal: Spacing.xl, paddingTop: Spacing.lg, gap: Spacing.lg, paddingBottom: 64 },
-  header: {
+  header: { flexDirection: 'row', alignItems: 'center', gap: Spacing.md, paddingTop: Spacing.sm, paddingBottom: Spacing.xs },
+  headerIcon: { width: 42, height: 42, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
+  brandHeader: { borderRadius: Radius.lg, padding: Spacing.lg, gap: Spacing.md },
+  brandStatus: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.md,
-    borderRadius: Radius.lg,
-    padding: Spacing.lg,
+    gap: Spacing.sm,
+    backgroundColor: 'rgba(255,255,255,0.08)',
+    borderRadius: Radius.sm,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: 10,
   },
-  headerIcon: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   card: { borderRadius: Radius.md, padding: 18, gap: Spacing.sm },
   button: {
     borderRadius: Radius.pill,

@@ -1,9 +1,10 @@
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { View } from 'react-native';
 
 import { Avatar } from '@/components/Avatar';
 import { MeButton } from '@/components/MeButton';
-import { AddButton, Button, Card, Empty, ErrorText, FeatureHeader, FeatureScope, IconButton, Loading, Row, Screen, Txt, useFeatureColors } from '@/components/ui';
+import { ActionSheet, AddButton, Button, Card, Empty, ErrorText, FeatureHeader, FeatureScope, IconButton, Loading, Row, Screen, Txt, useFeatureColors } from '@/components/ui';
 import { ZootBackdrop, ZootTagline } from '@/components/Zoot';
 import { Zoot } from '@/constants/theme';
 import { choreAssignee, isZootChore, useChoreMutations, useChores } from '@/features/chores';
@@ -21,6 +22,22 @@ export default function Chores() {
   const today = todayIn(active?.households.timezone); // the database's "today" for chores
   const chores = useChores(hh);
   const m = useChoreMutations(hh);
+  // "…" menu per chore, and a confirmation before deleting (its rotation is lost)
+  const [menu, setMenu] = useState<{ id: string; title: string; canDelete: boolean; step: 'menu' | 'delete' } | null>(null);
+  const [menuError, setMenuError] = useState<string | null>(null);
+  const closeMenu = () => {
+    setMenu(null);
+    setMenuError(null);
+  };
+  async function removeChore(id: string) {
+    setMenuError(null);
+    try {
+      await m.remove.mutateAsync(id);
+      closeMenu();
+    } catch (e) {
+      setMenuError(userMessage(e));
+    }
+  }
 
   // Your turn first, then by due date
   const sorted = [...(chores.data ?? [])].sort(
@@ -42,7 +59,13 @@ export default function Chores() {
       {chores.isLoading ? <Loading /> : null}
       {chores.error ? <ErrorText message={userMessage(chores.error)} /> : null}
       {m.complete.error ? <ErrorText message={userMessage(m.complete.error)} /> : null}
-      {chores.data?.length === 0 ? <Empty icon="sparkles-outline" text={t.chores.empty} /> : null}
+      {chores.data?.length === 0 ? (
+        <Empty
+          title={t.chores.emptyTitle}
+          text={t.chores.empty}
+          action={{ label: t.chores.new, icon: 'add', onPress: () => router.push('/ny-oppgave') }}
+        />
+      ) : null}
 
       {sorted.map((ch) => {
         const who = choreAssignee(ch);
@@ -65,24 +88,13 @@ export default function Chores() {
                   </Txt>
                   {zoot ? <ZootTagline seed={ch.id} /> : null}
                 </View>
-                <Row style={{ gap: 14 }}>
-                  <IconButton
-                    icon="create-outline"
-                    label={t.common.edit}
-                    size={20}
-                    color={zoot ? Zoot.muted : undefined}
-                    onPress={() => router.push({ pathname: '/ny-oppgave', params: { id: ch.id } })}
-                  />
-                  {ch.created_by === me || isAdmin ? (
-                    <IconButton
-                      icon="trash-outline"
-                      label={t.common.delete}
-                      size={20}
-                      color={zoot ? Zoot.muted : undefined}
-                      onPress={() => m.remove.mutate(ch.id)}
-                    />
-                  ) : null}
-                </Row>
+                <IconButton
+                  icon="ellipsis-horizontal"
+                  label={`${t.moderation.more}: ${ch.title}`}
+                  size={20}
+                  color={zoot ? Zoot.muted : undefined}
+                  onPress={() => setMenu({ id: ch.id, title: ch.title, canDelete: ch.created_by === me || isAdmin, step: 'menu' })}
+                />
               </Row>
 
               {/* Rotation: everyone in order, the current person ringed */}
@@ -116,6 +128,33 @@ export default function Chores() {
           </FeatureScope>
         );
       })}
+      <ActionSheet
+        visible={menu?.step === 'menu'}
+        title={menu?.title ?? ''}
+        onClose={closeMenu}
+        actions={[
+          {
+            label: t.common.edit,
+            icon: 'create-outline',
+            onPress: () => {
+              const id = menu!.id;
+              closeMenu();
+              setTimeout(() => router.push({ pathname: '/ny-oppgave', params: { id } }), 300);
+            },
+          },
+          ...(menu?.canDelete
+            ? [{ label: t.common.delete, icon: 'trash-outline' as const, destructive: true, onPress: () => setMenu({ ...menu, step: 'delete' }) }]
+            : []),
+        ]}
+      />
+      <ActionSheet
+        visible={menu?.step === 'delete'}
+        title={t.chores.deleteConfirm(menu?.title ?? '')}
+        message={t.chores.deleteBody}
+        onClose={closeMenu}
+        error={menuError}
+        actions={[{ label: t.common.delete, icon: 'trash-outline', destructive: true, onPress: () => removeChore(menu!.id) }]}
+      />
     </Screen>
   );
 }

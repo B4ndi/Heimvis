@@ -1,6 +1,8 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
+import { View } from 'react-native';
 
+import { OwlMark } from '@/components/Owl';
 import { Button, Card, ErrorText, Input, Screen, Txt } from '@/components/ui';
 import { createHousehold, updateDisplayName } from '@/features/households';
 import { t } from '@/i18n';
@@ -64,9 +66,10 @@ export function HouseholdSetup({ standalone = true }: { standalone?: boolean }) 
   return (
     <Screen edges={standalone ? ['top', 'bottom'] : ['bottom']}>
       {standalone ? (
-        <Txt variant="title" style={{ marginTop: 32 }}>
-          {t.onboarding.title}
-        </Txt>
+        <View style={{ marginTop: 24, gap: 12 }}>
+          <OwlMark size={56} label={t.appName} />
+          <Txt variant="title">{t.onboarding.title}</Txt>
+        </View>
       ) : null}
 
       {standalone ? (
