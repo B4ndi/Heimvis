@@ -46,3 +46,11 @@ describe('moderation and time zone inputs', () => {
     expect(schemas.timezone.safeParse('').success).toBe(false);
   });
 });
+
+describe('App Review password', () => {
+  it('mirrors the Auth minimum length and the bcrypt limit', () => {
+    expect(schemas.password.safeParse('x'.repeat(11)).success).toBe(false);
+    expect(schemas.password.safeParse('x'.repeat(12)).success).toBe(true);
+    expect(schemas.password.safeParse('x'.repeat(73)).success).toBe(false);
+  });
+});

@@ -39,6 +39,8 @@ export const en: Strings = {
     codeSent: (email: string) => `We sent a code to ${email}.`,
     code: 'One-time code',
     verify: 'Sign in',
+    password: 'Password',
+    invalidPassword: 'Wrong email or password.',
     changeEmail: 'Use a different email',
     invalidEmail: 'Enter a valid email address.',
     invalidCode: 'The code is wrong or has expired.',

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { KeyboardAvoidingView, Platform } from 'react-native';
 
 import { Button, Card, ErrorText, Input, Screen, Txt } from '@/components/ui';
+import { APP_REVIEW_EMAIL } from '@/constants/review';
 import { t } from '@/i18n';
 import { userMessage } from '@/lib/errors';
 import { supabase } from '@/lib/supabase';
@@ -13,11 +14,15 @@ import { schemas } from '@/lib/validation';
  * secret ever travels through a URL / deep link that another app could
  * intercept. Codes are 8 digits, expire after 15 min and are rate limited by
  * Supabase Auth (+ CAPTCHA on hosted projects).
+ *
+ * The one exception is Apple's App Review account, which signs in with a
+ * password because reviewers cannot read an inbox (see constants/review.ts).
  */
 export default function SignIn() {
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
-  const [step, setStep] = useState<'email' | 'code'>('email');
+  const [password, setPassword] = useState('');
+  const [step, setStep] = useState<'email' | 'code' | 'password'>('email');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -25,6 +30,7 @@ export default function SignIn() {
     setError(null);
     const parsed = schemas.email.safeParse(email.trim().toLowerCase());
     if (!parsed.success) return setError(t.auth.invalidEmail);
+    if (parsed.data === APP_REVIEW_EMAIL) return setStep('password');
     setBusy(true);
     const { error: e } = await supabase.auth.signInWithOtp({
       email: parsed.data,
@@ -52,6 +58,26 @@ export default function SignIn() {
     // on success AuthProvider receives SIGNED_IN and the router moves on
   }
 
+  async function signInWithPassword() {
+    setError(null);
+    const parsed = schemas.password.safeParse(password);
+    if (!parsed.success) return setError(t.auth.invalidPassword);
+    setBusy(true);
+    const { error: e } = await supabase.auth.signInWithPassword({
+      email: email.trim().toLowerCase(),
+      password: parsed.data,
+    });
+    setBusy(false);
+    if (e) setError(e.status === 429 ? t.errors.tooMany : t.auth.invalidPassword);
+  }
+
+  function reset() {
+    setStep('email');
+    setCode('');
+    setPassword('');
+    setError(null);
+  }
+
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Screen edges={['top', 'bottom']}>
@@ -77,6 +103,23 @@ export default function SignIn() {
               <ErrorText message={error} />
               <Button title={t.auth.sendCode} onPress={sendCode} loading={busy} />
             </>
+          ) : step === 'password' ? (
+            <>
+              <Input
+                label={t.auth.password}
+                value={password}
+                onChangeText={setPassword}
+                autoCapitalize="none"
+                autoComplete="current-password"
+                textContentType="password"
+                secureTextEntry
+                maxLength={72}
+                onSubmitEditing={signInWithPassword}
+              />
+              <ErrorText message={error} />
+              <Button title={t.auth.verify} onPress={signInWithPassword} loading={busy} />
+              <Button title={t.auth.changeEmail} variant="ghost" onPress={reset} />
+            </>
           ) : (
             <>
               <Txt>{t.auth.codeSent(email.trim())}</Txt>
@@ -92,15 +135,7 @@ export default function SignIn() {
               />
               <ErrorText message={error} />
               <Button title={t.auth.verify} onPress={verify} loading={busy} />
-              <Button
-                title={t.auth.changeEmail}
-                variant="ghost"
-                onPress={() => {
-                  setStep('email');
-                  setCode('');
-                  setError(null);
-                }}
-              />
+              <Button title={t.auth.changeEmail} variant="ghost" onPress={reset} />
             </>
           )}
         </Card>

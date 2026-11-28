@@ -44,6 +44,7 @@ The **database is the only place authorisation is decided**. Every request from 
 | S2 | Session theft from device storage | App | Session encrypted with AES-256-GCM; key in Keychain/Keystore (`WHEN_UNLOCKED_THIS_DEVICE_ONLY`, excluded from backups); tampered data discarded | `src/lib/secureStorage.ts` |
 | S3 | Long-lived stolen refresh token | Auth | Refresh-token rotation + reuse detection, 1 h JWT, 30-day inactivity timeout | config.jsonc |
 | S4 | Spoofing another user as author | DB | `author_id`/`created_by` default `auth.uid()`, **not in INSERT grant**, WITH CHECK repeats it | pgTAP 003 "cannot spoof post author" |
+| S5 | Guessing the App Review account's password | Auth | Only that one account has a password (everyone else is code-only); ≥ 12 chars random, stored in a password manager and App Store Connect only; Auth rate limits on the token endpoint; the account owns a demo household with fake data only and is deleted or its password rotated after review | `src/constants/review.ts`, `docs/app-store.md` |
 | T1 | Moving rows to another household / editing identity columns | DB | Column-level UPDATE grants exclude `household_id`, authors, `role`, timestamps | pgTAP 001 #8, 003 |
 | T2 | Child row attached to another household's parent | DB | Composite FKs `(parent_id, household_id)` | pgTAP 003 "composite FK" |
 | T5 | Abuse via reactions (spoofing, spam, free text) | DB | `user_id` = `auth.uid()` (not insertable), fixed 6-emoji allowlist, one row per user+emoji, own-only delete | pgTAP 004 |

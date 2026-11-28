@@ -17,16 +17,18 @@ These are hard or impossible to change later.
 | # | Item | Why | Size |
 |---|---|---|---|
 | 1.1 | ✅ **Report and block** (posts and comments; block a housemate) | Apple guideline 1.2 for user-generated content | M (migration, RLS, tests, UI) |
-| 1.2 | **App Review login** | Reviewers cannot read your inbox for the OTP | S–M |
-| 1.3 | **Website**: home, privacy, terms, support; `security.txt`; AASA/assetlinks | Apple needs privacy and support URLs; GDPR; ehandelsloven § 8 | M |
-| 1.4 | **Privacy policy completed**: controller, processors (Supabase, Resend, Expo, Sentry), transfer basis, age | GDPR art. 13 | S |
-| 1.5 | **Terms of use** | Content rules, account termination, liability | S |
+| 1.2 | ✅ **App Review login** | Reviewers cannot read your inbox for the OTP | S–M |
+| 1.3 | ✅ **Website**: home, privacy, terms, support; `security.txt`; AASA/assetlinks | Apple needs privacy and support URLs; GDPR; ehandelsloven § 8 | M |
+| 1.4 | ✅ **Privacy policy completed**: controller, processors (Supabase, Resend, Expo, Cloudflare, Google), transfer basis, age | GDPR art. 13 | S |
+| 1.5 | ✅ **Terms of use** | Content rules, account termination, liability | S |
 | 1.6 | **EAS setup**: `eas.json` profiles (dev/preview/prod), env per profile, update code signing, `runtimeVersion` policy | Signing must be in the first build | M |
 | 1.7 | ✅ **Universal links** on the domain (`associatedDomains`) | Invite links that can't be hijacked by other apps | S |
 | 1.8 | **App Store assets**: icon, screenshots, description (nb/en), privacy labels, age rating (13+; the "Zoot"/"Påfyll" chore easter egg is a neutral cloud card with no drug references) | Store listing | M |
 | 1.9 | **TestFlight** round with real flatmates | Find bugs before review | — |
 
 Done: 1.7 (2026-11-27), iOS only: `associatedDomains` in `app.json`, the AASA file on heimvis.no (Team ID `R5D4WU86F7`), invites shared as `https://heimvis.no/bli-med/CODE` from store builds (Expo Go and web keep the dev URL), and a fallback page on the site. Android `assetlinks.json` waits for the Play signing certificate. Works from the first native build onwards.
+
+Done: 1.2–1.5 (2026-11-28). `appreview@heimvis.no` signs in with a password (the account must be created in prod, see `docs/app-store.md`); website, privacy policy and terms are in PR #17. 1.8 in progress: real app icon, splash and Android icon (the white house on green from the website), privacy manifest, and all store text, App Privacy answers and review notes in `docs/app-store.md`. Screenshots still to do.
 
 Done: 1.1 (2026-11-25). Report reasons are a fixed list; admins see reports (not the reporter), except reports about themselves; support contact is `support@heimvis.no` in `src/constants/support.ts` (placeholder until the mailbox exists, see 1.3).
 
