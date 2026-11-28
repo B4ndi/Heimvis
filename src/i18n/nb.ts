@@ -37,6 +37,8 @@ export const nb = {
     codeSent: (email: string) => `Vi har sendt en kode til ${email}.`,
     code: 'Engangskode',
     verify: 'Logg inn',
+    password: 'Passord',
+    invalidPassword: 'Feil e-post eller passord.',
     changeEmail: 'Bruk en annen e-post',
     invalidEmail: 'Skriv inn en gyldig e-postadresse.',
     invalidCode: 'Koden er feil eller utløpt.',

@@ -7,6 +7,9 @@ const text = (max: number) => z.string().trim().min(1).max(max);
 export const schemas = {
   email: z.email().max(254),
   otp: z.string().regex(/^\d{6,10}$/),
+  // Only the App Review account has a password (src/constants/review.ts).
+  // Mirrors minimum_password_length in supabase/config.jsonc; 72 is the bcrypt limit.
+  password: z.string().min(12).max(72),
   displayName: text(50),
   householdName: text(60),
   inviteCode: z

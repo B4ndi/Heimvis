@@ -34,8 +34,9 @@ What is in the repo is enforced automatically. The items below are settings on h
 - [ ] EAS Update **code signing** (`npx expo-updates codesigning:generate`), private key kept outside the repo
 - [x] Universal links (iOS): `site/.well-known/apple-app-site-association` and `associatedDomains` in `app.json`
 - [ ] App Links (Android): `assetlinks.json` with the Play signing certificate fingerprint, and `intentFilters` in `app.json`
-- [ ] Fill in controller name and contact in `src/app/personvern.tsx`
-- [ ] App Store / Play privacy labels: e-mail (account), user content; no tracking
+- [x] Fill in controller name and contact in `src/app/personvern.tsx`
+- [ ] App Store / Play privacy labels: answers in `docs/app-store.md`
+- [ ] App Review account `appreview@heimvis.no` in prod with demo household (`docs/app-store.md`)
 
 ## Ongoing
 - Review Dependabot PRs weekly; Expo SDK upgrades at least twice a year
