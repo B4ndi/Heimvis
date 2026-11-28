@@ -8,7 +8,7 @@ const SECTIONS: [string, string][] = [
   ],
   [
     'Hvilke opplysninger lagrer vi?',
-    'E-postadresse (for innlogging), visningsnavn, eventuelt profilbilde, og innholdet du selv legger inn i husstanden: oppslag, kommentarer, stemmer, handlelister, hendelser og oppgaver, samt rapporter du sender og hvem du har blokkert. Vi lagrer ikke passord, posisjon, kontakter eller annen informasjon fra telefonen.',
+    'E-postadresse (for innlogging), visningsnavn, eventuelt profilbilde, og innholdet du selv legger inn i husstanden: oppslag, kommentarer, stemmer, handlelister, hendelser, oppgaver og eventuelt husstandens adresse, samt rapporter du sender og hvem du har blokkert. Vi lagrer ikke passord, posisjon, kontakter eller annen informasjon fra telefonen.',
   ],
   [
     'Hvorfor?',
@@ -21,6 +21,10 @@ const SECTIONS: [string, string][] = [
   [
     'Databehandlere',
     'Supabase (database, innlogging, innloggingskoder på e-post og profilbilder, i EU/EØS), Expo (appoppdateringer: ser IP-adresse og app-/enhetsversjon, ikke innholdet ditt), Cloudflare (nettsiden og videresending av e-post til support@heimvis.no) og Google (vår e-postinnboks). Dette er amerikanske selskaper. Eventuell overføring til USA skjer med EU-kommisjonens standardkontraktsklausuler eller EU–US Data Privacy Framework som grunnlag.',
+  ],
+  [
+    'Kollektivruter',
+    'Når du trykker «Kollektivrute» på en hendelse, sender serveren vår stedet for hendelsen, adressen du reiser fra og tidspunktet til Entur AS (den nasjonale reiseplanleggeren, Norge) for å finne reiser. Entur får ikke vite hvem du er eller IP-adressen din, og vi lagrer ikke søket. Vi bruker ikke posisjonen til telefonen.',
   ],
   [
     'Hvor lagres dataene?',

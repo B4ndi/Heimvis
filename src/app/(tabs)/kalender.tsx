@@ -17,7 +17,7 @@ import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { MeButton } from '@/components/MeButton';
-import { AddButton, Card, Empty, ErrorText, FeatureHeader, IconButton, Row, Screen, Txt, useColors, useFeatureColors } from '@/components/ui';
+import { AddButton, Button, Card, Empty, ErrorText, FeatureHeader, IconButton, Row, Screen, Txt, useColors, useFeatureColors } from '@/components/ui';
 import { useEventMutations, useEvents } from '@/features/calendar';
 import { t } from '@/i18n';
 import { fmt } from '@/lib/dates';
@@ -154,6 +154,17 @@ export default function Calendar() {
               {e.location ? <Txt variant="small">📍 {e.location}</Txt> : null}
               {e.description ? <Txt variant="muted">{e.description}</Txt> : null}
               <Txt variant="small">{nameOf(e.created_by)}</Txt>
+              {e.location && parseISO(e.ends_at) > new Date() ? (
+                <View style={{ alignItems: 'flex-start', marginTop: 6 }}>
+                  <Button
+                    title={t.transit.button}
+                    icon="bus-outline"
+                    small
+                    variant="secondary"
+                    onPress={() => router.push({ pathname: '/rute', params: { id: e.id } })}
+                  />
+                </View>
+              ) : null}
             </View>
             {canEdit ? (
               <View style={{ gap: 14 }}>

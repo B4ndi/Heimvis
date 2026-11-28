@@ -52,6 +52,7 @@ Done: 2.1 (2026-11-25). Admins change the zone in Settings; the app's "overdue" 
 - Sign in with Apple and Google (optional; not required with email-only login)
 - Android in Google Play
 - Shared expenses
+- ✅ Public transport route to calendar events (Entur), from the household address or a typed one (2026-11-28). Later: "from my position" (needs `expo-location` and a new native build)
 - Organisation-level analytics (privacy-friendly, cookieless)
 
 ## Running costs (minimum that stays up)

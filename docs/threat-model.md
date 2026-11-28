@@ -32,6 +32,7 @@ Method: STRIDE per component and trust boundary. Baselines: OWASP MASVS L1 (app)
                                                     Postgres: RLS + grants + RPCs  ◀── trust boundary
                                                                      ▲
                                 Edge Function (service role) ────────┘  only: delete-account
+                                Edge Function (caller's JWT, RLS) ───▶ Entur API  transit-route
 ```
 
 The **database is the only place authorisation is decided**. Every request from the app is treated as hostile.
@@ -69,6 +70,8 @@ The **database is the only place authorisation is decided**. Every request from 
 | D3 | Sign-up / OTP flooding | Auth | Supabase Auth rate limits + Turnstile CAPTCHA (hosted) | `docs/production.md` |
 | E1 | Member makes self admin | DB | No grants on `household_members`; role changes only via `set_member_role()` which requires admin | pgTAP 002 |
 | E2 | Last admin leaves → ungoverned household | DB | RPCs refuse; account-deletion trigger promotes successor | pgTAP 002 |
+| I11 | Transit lookups leak who travels where | Edge Function | `transit-route` runs with the caller's JWT (RLS decides which events it can read); the app sends only the event id and an optional typed start address; Entur sees addresses, time and Supabase's IP, never the user's IP or identity; no storage, no logging of addresses; no device location | `supabase/functions/transit-route/index.ts` |
+| D4 | Abusing `transit-route` as an open proxy / burning the Entur quota | Edge Function | Destination always comes from an event the caller can read; fixed upstream hosts, `redirect: 'error'`, 8 s timeouts, 120-char inputs, 20 calls/min/user per instance; responses parsed into a fixed shape | `src/lib/__tests__/entur.test.ts` |
 | E3 | `SECURITY DEFINER` search_path hijack | DB | Every definer function has `set search_path = ''` and qualified names | pgTAP 001 #5 (schema-wide invariant) |
 | E4 | Calling internal helpers via API | DB | Helpers in non-exposed `private` schema; EXECUTE revoked from PUBLIC globally | pgTAP 001 #4, #6; curl test 3 |
 | E7 | Blocking someone outside the household / on someone's behalf | DB | `blocker_id` = `auth.uid()` (not insertable); both ends are FKs to `household_members` (cascade when either leaves) | pgTAP 005 |

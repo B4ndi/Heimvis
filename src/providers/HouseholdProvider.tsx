@@ -45,7 +45,7 @@ export function HouseholdProvider({ children }: { children: ReactNode }) {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('household_members')
-        .select('household_id, user_id, role, status, joined_at, households(id, name, created_at, timezone)')
+        .select('household_id, user_id, role, status, joined_at, households(id, name, created_at, timezone, home_address)')
         .eq('user_id', userId!)
         .order('joined_at');
       if (error) throw error;

@@ -461,6 +461,9 @@
   "functions": {
     "delete-account": {
       "verify_jwt": true
+    },
+    "transit-route": {
+      "verify_jwt": true
     }
   },
 
