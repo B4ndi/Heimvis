@@ -17,6 +17,8 @@ export interface Household {
   created_at: string;
   /** IANA time zone; chore dates are computed in it. */
   timezone: string;
+  /** Starting point for transit routes to events; set by an admin. */
+  home_address: string | null;
 }
 
 export interface Member {

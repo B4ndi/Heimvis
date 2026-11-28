@@ -36,6 +36,7 @@ export default function Settings() {
   const blocks = useBlocks(hh);
   const mod = useModeration(hh);
   const [timezone, setTimezone] = useState<string | null>(null); // null = untouched, show the saved value
+  const [homeAddress, setHomeAddress] = useState<string | null>(null); // same
   const [removeTarget, setRemoveTarget] = useState<Report | null>(null);
   const [displayName, setDisplayName] = useState(profiles[me]?.display_name ?? '');
   const [requireApproval, setRequireApproval] = useState(false);
@@ -160,11 +161,39 @@ export default function Settings() {
                 }
               />
             ) : null}
+            <Input
+              label={t.settings.homeAddress}
+              value={homeAddress ?? active?.households.home_address ?? ''}
+              onChangeText={setHomeAddress}
+              maxLength={120}
+              autoComplete="street-address"
+            />
+            <Txt variant="small">{t.settings.homeAddressHelp}</Txt>
+            {homeAddress != null && homeAddress !== (active?.households.home_address ?? '') ? (
+              <Button
+                title={t.common.save}
+                small
+                variant="secondary"
+                onPress={() =>
+                  run(async () => {
+                    await admin.setHomeAddress.mutateAsync(homeAddress);
+                    setHomeAddress(null);
+                  }, t.settings.homeAddressSaved)
+                }
+              />
+            ) : null}
           </>
         ) : (
-          <Txt variant="small">
-            {t.settings.timezone}: {active?.households.timezone}
-          </Txt>
+          <>
+            <Txt variant="small">
+              {t.settings.timezone}: {active?.households.timezone}
+            </Txt>
+            {active?.households.home_address ? (
+              <Txt variant="small">
+                {t.settings.homeAddress}: {active.households.home_address}
+              </Txt>
+            ) : null}
+          </>
         )}
         <Button title={t.settings.newHousehold} small variant="ghost" onPress={() => router.push('/ny-husstand')} />
       </Card>

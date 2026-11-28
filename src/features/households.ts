@@ -83,6 +83,14 @@ export function useHouseholdAdmin(hh: string) {
       },
       onSuccess: roster,
     }),
+    setHomeAddress: useMutation({
+      mutationFn: async (address: string) => {
+        const home_address = schemas.homeAddress.parse(address) || null;
+        const { error } = await supabase.from('households').update({ home_address }).eq('id', hh);
+        if (error) throw error;
+      },
+      onSuccess: roster,
+    }),
     setTimezone: useMutation({
       mutationFn: async (tz: string) => {
         const { error } = await supabase.from('households').update({ timezone: schemas.timezone.parse(tz) }).eq('id', hh);
