@@ -9,7 +9,7 @@ Security headers are in `_headers` (strict CSP, HSTS, no framing). The CSP allow
 
 ## Design
 
-"Huset om natta": night blue `#141C2B`/`#1E2A3F`, lamp gold `#F2B33D`, paper `#F7F1E6`, ink `#1A2233`, and the app's feature colours as lit windows. Headings use Bricolage Grotesque (OFL, self-hosted in `fonts/`, latin subset incl. æøå); body text uses the system font. Shared with the app (`src/constants/theme.ts`). App screenshots in `img/` are 600 px wide WebP made from the App Store screenshots; replace them when the app's look changes. `og.jpg` is rendered from HTML (night background, owl house, skyline).
+"Huset om natta": night blue `#141C2B`/`#1E2A3F`, lamp gold `#F2B33D`, paper `#F7F1E6`, ink `#1A2233`, and the app's feature colours as lit windows. Headings use Bricolage Grotesque (OFL, self-hosted in `fonts/`, latin subset incl. æøå); body text uses the system font. Shared with the app (`src/constants/theme.ts`). App screenshots in `img/` are 600 px wide WebP made from the App Store screenshots in the owl-house look (PR #24); replace them when the app changes. `og.jpg` is rendered from HTML (night background, owl house, skyline).
 
 ## At launch
 
