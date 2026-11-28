@@ -1,8 +1,10 @@
 import { Link } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform } from 'react-native';
+import { KeyboardAvoidingView, Platform, Text, View } from 'react-native';
 
-import { Button, Card, ErrorText, Input, Screen, Txt } from '@/components/ui';
+import { OwlMark, RoofLine } from '@/components/Owl';
+import { Button, Card, ErrorText, Input, Screen, Txt, useFeature } from '@/components/ui';
+import { Brand, DisplayHeavy, Radius } from '@/constants/theme';
 import { APP_REVIEW_EMAIL } from '@/constants/review';
 import { t } from '@/i18n';
 import { userMessage } from '@/lib/errors';
@@ -25,6 +27,7 @@ export default function SignIn() {
   const [step, setStep] = useState<'email' | 'code' | 'password'>('email');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const link = useFeature();
 
   async function sendCode() {
     setError(null);
@@ -81,10 +84,15 @@ export default function SignIn() {
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Screen edges={['top', 'bottom']}>
-        <Txt variant="title" style={{ marginTop: 48 }}>
-          {t.auth.title}
-        </Txt>
-        <Txt variant="muted">{t.auth.subtitle}</Txt>
+        <View style={{ marginTop: 24, backgroundColor: Brand.night, borderRadius: Radius.lg, padding: 24, gap: 10 }}>
+          <OwlMark size={72} label={t.appName} />
+          <Text role="heading" style={{ fontFamily: DisplayHeavy, fontSize: 40, lineHeight: 46, letterSpacing: -1, color: '#FFFFFF' }}>
+            {t.appName}
+          </Text>
+          <RoofLine width={56} />
+          <Text style={{ color: '#E4E8F0', fontSize: 17, lineHeight: 24 }}>{t.auth.tagline}</Text>
+        </View>
+        <Txt variant="heading">{t.auth.title}</Txt>
 
         <Card>
           {step === 'email' ? (
@@ -141,7 +149,7 @@ export default function SignIn() {
         </Card>
 
         <Txt variant="small">{t.auth.privacy}</Txt>
-        <Link href="/personvern" style={{ color: '#2F6B4F' }}>
+        <Link href="/personvern" style={{ color: link.fg, fontWeight: '600' }}>
           {t.auth.privacyLink}
         </Link>
       </Screen>

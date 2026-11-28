@@ -1,10 +1,11 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useState } from 'react';
 import { useColorScheme } from 'react-native';
 
-import { Colors } from '@/constants/theme';
+import { Colors, Display } from '@/constants/theme';
 import { t } from '@/i18n';
 import { AuthProvider, useAuth } from '@/providers/AuthProvider';
 import { HouseholdProvider, useHousehold } from '@/providers/HouseholdProvider';
@@ -17,12 +18,18 @@ function RootStack() {
   const c = Colors[useColorScheme() === 'dark' ? 'dark' : 'light'];
   const signedIn = !!session;
   const hasHousehold = !!active;
+  // The display face for titles. If it fails to load, the system font is used instead.
+  const [fontsLoaded, fontError] = useFonts({
+    BricolageGrotesque_700Bold: require('@expo-google-fonts/bricolage-grotesque/700Bold/BricolageGrotesque_700Bold.ttf'),
+    BricolageGrotesque_800ExtraBold: require('@expo-google-fonts/bricolage-grotesque/800ExtraBold/BricolageGrotesque_800ExtraBold.ttf'),
+  });
+  const fontsReady = fontsLoaded || !!fontError;
 
   useEffect(() => {
-    if (ready && (!signedIn || !loading)) SplashScreen.hideAsync();
-  }, [ready, signedIn, loading]);
+    if (fontsReady && ready && (!signedIn || !loading)) SplashScreen.hideAsync();
+  }, [fontsReady, ready, signedIn, loading]);
 
-  if (!ready || (signedIn && loading)) return null;
+  if (!fontsReady || !ready || (signedIn && loading)) return null;
 
   return (
     <Stack
@@ -30,7 +37,7 @@ function RootStack() {
         headerBackButtonDisplayMode: 'minimal',
         headerShadowVisible: false,
         headerStyle: { backgroundColor: c.background },
-        headerTitleStyle: { fontWeight: '600' },
+        headerTitleStyle: { fontFamily: Display },
         headerTintColor: c.text,
         contentStyle: { backgroundColor: c.background },
       }}>

@@ -162,7 +162,11 @@ export default function Shopping() {
         </Card>
       ) : null}
 
-      {lists.data?.length === 0 && newList === null ? <Empty icon="cart-outline" text={t.shopping.noLists} /> : null}
+      {lists.data?.length === 0 && newList === null ? <Empty
+          title={t.shopping.noListsTitle}
+          text={t.shopping.noLists}
+          action={{ label: t.shopping.newList, icon: 'add', onPress: () => setNewList('') }}
+        /> : null}
 
       {listId ? (
         <>

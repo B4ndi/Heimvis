@@ -30,7 +30,11 @@ export default function Polls() {
       />
       {q.isLoading ? <Loading /> : null}
       {q.error ? <ErrorText message={userMessage(q.error)} /> : null}
-      {q.data?.polls.length === 0 ? <Empty icon="stats-chart-outline" text={t.polls.empty} /> : null}
+      {q.data?.polls.length === 0 ? <Empty
+          title={t.polls.emptyTitle}
+          text={t.polls.empty}
+          action={{ label: t.polls.new, icon: 'add', onPress: () => router.push('/ny-avstemning') }}
+        /> : null}
       {q.data?.polls.map((p) => <PollCard key={p.id} poll={p} votes={q.data.votes.filter((v) => v.poll_id === p.id)} />)}
     </Screen>
   );
