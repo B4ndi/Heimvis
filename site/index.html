@@ -3,27 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Heimvis – appen for bokollektivet</title>
-<meta name="description" content="Heimvis er appen for bokollektivet: oppslag, avstemninger, handleliste, kalender og vaskeliste.">
-<meta name="theme-color" content="#0F3B2C">
+<title>Heimvis – appen for kollektivet</title>
+<meta name="description" content="Heimvis gir kollektivet én felles oversikt: vaskeliste, handleliste, oppslag, avstemninger og kalender med kollektivrute. Gratis, uten reklame og uten sporing.">
+<meta name="theme-color" content="#141C2B">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://heimvis.no/">
+<link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Heimvis">
 <meta property="og:locale" content="nb_NO">
-<meta property="og:title" content="Heimvis – appen for bokollektivet">
-<meta property="og:description" content="Heimvis er appen for bokollektivet: oppslag, avstemninger, handleliste, kalender og vaskeliste.">
+<meta property="og:title" content="Heimvis – gruppechatten er ingen husordning">
+<meta property="og:description" content="Vaskeliste, handleliste, oppslag, avstemninger og kalender for kollektivet. Gratis, uten reklame og uten sporing.">
 <meta property="og:url" content="https://heimvis.no/">
 <meta property="og:image" content="https://heimvis.no/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Heimvis – bokollektivet, samlet på ett sted">
+<meta property="og:image:alt" content="Heimvis: et strektegnet hus med ugleøyne på nattblå bakgrunn, og teksten «Gruppechatten er ingen husordning»">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<div class="hero">
+<a class="skip" href="#innhold">Hopp til innholdet</a>
+
+<div class="night hero">
   <div class="wrap">
     <header class="site-header">
       <a class="brand" href="/" aria-label="Heimvis, til forsiden">
@@ -31,128 +35,313 @@
         Heimvis
       </a>
       <nav aria-label="Hovedmeny">
-        <a href="#funksjoner">Funksjoner</a>
-        <a href="/personvern/">Personvern</a>
-        <a href="/vilkar/">Vilkår</a>
-        <a class="cta" href="/support/">Kontakt</a>
+        <a href="#uka">Funksjoner</a>
+        <a href="#trygt">Personvern</a>
+        <a href="#sporsmal">Spørsmål</a>
+        <a class="cta" href="#last-ned">Last ned</a>
       </nav>
     </header>
 
     <div class="hero-grid">
       <div>
-        <span class="eyebrow">For bokollektiv</span>
-        <h1>Bokollektivet, <em>samlet</em> på ett sted.</h1>
-        <p class="lead">Oppslag, avstemninger, felles handleliste, kalender og vaskeliste. Alt dere trenger for å bo sammen, i én enkel app.</p>
-        <div class="actions">
-          <span class="btn btn-dark" aria-label="Kommer snart i App Store">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>
-            <span><small>Kommer snart i</small>App Store</span>
+        <p class="kicker">For kollektiv, hybelhus og delte leiligheter</p>
+        <h1>Gruppechatten er ingen <span class="glow">husordning.</span></h1>
+        <p class="lead">Heimvis gir kollektivet <strong>én felles oversikt</strong> over vaskelista, handlelista, avtalene og det dere har bestemt. Gratis, uten reklame og uten sporing.</p>
+        <div class="actions" id="last-ned">
+          <!-- At launch: replace this span with <a class="store" href="https://apps.apple.com/no/app/heimvis/id6840007298"> and change the text to "Last ned i". See docs/website.md. -->
+          <span class="store" aria-label="Kommer i App Store i januar 2027">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>
+            <span><small>Kommer i januar til</small><b>App Store</b></span>
           </span>
-          <a class="btn btn-ghost" href="#funksjoner">Se hva den gjør</a>
+          <a class="link-arrow" href="#uka">Se en uke i kollektivet <span aria-hidden="true">↓</span></a>
         </div>
+        <ul class="facts">
+          <li>Gratis</li>
+          <li>Norsk og engelsk</li>
+          <li>Data lagret i EU</li>
+        </ul>
       </div>
 
-      <div class="phone-wrap" aria-hidden="true">
-        <svg class="phone" viewBox="0 0 300 600">
-          <rect x="4" y="4" width="292" height="592" rx="46" fill="#0B0F0D"/>
-          <rect x="16" y="16" width="268" height="568" rx="36" fill="#F6F7F5"/>
-          <rect x="112" y="28" width="76" height="22" rx="11" fill="#0B0F0D"/>
-          <rect x="16" y="16" width="268" height="150" rx="36" fill="#FDF0E6"/>
-          <rect x="16" y="120" width="268" height="46" fill="#FDF0E6"/>
-          <text x="36" y="98" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#C2570C">HANDLELISTE</text>
-          <text x="36" y="132" font-family="system-ui, sans-serif" font-size="26" font-weight="800" fill="#1F2328">Til helga</text>
-          <g font-family="system-ui, sans-serif" font-size="15" fill="#1F2328">
-            <rect x="32" y="186" width="236" height="52" rx="16" fill="#fff"/>
-            <circle cx="58" cy="212" r="11" fill="#C2570C"/><path d="m52.5 212 4 4 7-8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="80" y="217" fill="#8A9098" text-decoration="line-through">Melk</text>
-            <rect x="32" y="248" width="236" height="52" rx="16" fill="#fff"/>
-            <circle cx="58" cy="274" r="10" fill="none" stroke="#C9CDC7" stroke-width="2"/>
-            <text x="80" y="279" font-weight="600">Kaffe</text><text x="230" y="279" fill="#8A9098" font-size="13">Ola</text>
-            <rect x="32" y="310" width="236" height="52" rx="16" fill="#fff"/>
-            <circle cx="58" cy="336" r="10" fill="none" stroke="#C9CDC7" stroke-width="2"/>
-            <text x="80" y="341" font-weight="600">Oppvasktabs</text>
-            <rect x="32" y="372" width="236" height="52" rx="16" fill="#fff"/>
-            <circle cx="58" cy="398" r="10" fill="none" stroke="#C9CDC7" stroke-width="2"/>
-            <text x="80" y="403" font-weight="600">Taco-krydder</text><text x="226" y="403" fill="#8A9098" font-size="13">Kari</text>
-          </g>
-          <rect x="32" y="446" width="236" height="50" rx="25" fill="#C2570C"/>
-          <text x="150" y="476" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#fff">+ Legg til vare</text>
-          <rect x="16" y="520" width="268" height="64" fill="#fff"/>
-          <rect x="16" y="548" width="268" height="36" rx="0" fill="#fff"/>
-          <g>
-            <circle cx="56" cy="548" r="5" fill="#C9CDC7"/><circle cx="103" cy="548" r="5" fill="#C9CDC7"/><circle cx="150" cy="548" r="7" fill="#C2570C"/><circle cx="197" cy="548" r="5" fill="#C9CDC7"/><circle cx="244" cy="548" r="5" fill="#C9CDC7"/>
-          </g>
+      <div class="house" aria-hidden="true">
+        <svg viewBox="18 22 64 66">
+          <path d="M22 84V44L35 26L50 40L65 26L78 44V84Z" fill="none" stroke="#F2B33D" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle cx="39" cy="56" r="8" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+          <circle cx="61" cy="56" r="8" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+          <circle cx="41" cy="54" r="1.6" fill="#F2B33D"/>
+          <circle cx="63" cy="54" r="1.6" fill="#F2B33D"/>
+          <path d="M47 68L50 73L53 68" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
         </svg>
-        <div class="float f1"><i class="i-polls">✓</i>Pizza fredag? 4 av 5 ja</div>
-        <div class="float f2"><i class="i-chores">↻</i>Kari vasker bad denne uka</div>
+        <div class="phone"><img src="/img/hjem.webp" alt="" width="600" height="1304"></div>
+        <div class="note n1"><i>↻</i>Ingrid sin tur: vaske badet</div>
+        <div class="note n2"><i>✓</i>Ny sofa? 4 av 5 har stemt</div>
       </div>
     </div>
+
+    <ul class="windows" aria-label="Det som er i appen">
+      <li><a href="#mandag"><span class="pane w-chores"></span>Vaskeliste<small>Rundgang</small></a></li>
+      <li><a href="#tirsdag"><span class="pane w-board"></span>Oppslag<small>Beskjeder</small></a></li>
+      <li><a href="#onsdag"><span class="pane w-shopping"></span>Handleliste<small>I sanntid</small></a></li>
+      <li><a href="#fredag"><span class="pane w-polls"></span>Avstemninger<small>Også anonyme</small></a></li>
+      <li><a href="#lordag"><span class="pane w-calendar"></span>Kalender<small>Med kollektivrute</small></a></li>
+      <li><a href="#sondag"><span class="pane w-home"></span>Hjem<small>Det som gjelder deg</small></a></li>
+    </ul>
   </div>
+  <svg class="skyline" viewBox="0 0 1200 82" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 78 H10 V30 H62 V78 H80 V42 L108.0 24 L136 42 V78 H146 V42 L174.0 20 L202 42 V78 H220 V48 L252.0 30 L284 48 V78 H302 V38 L317 16 L334 30 L351 16 L366 38 V78 H376 V38 L421.0 12 L466 38 V78 H484 V38 L529.0 12 L574 38 V78 H584 V38 L599 16 L616 30 L633 16 L648 38 V78 H658 V48 L694.0 26 L730 48 V78 H740 V38 L785.0 12 L830 38 V78 H844 V38 L889.0 12 L934 38 V78 H952 V38 L997.0 12 L1042 38 V78 H1052 V36 L1088.0 18 L1124 36 V78 H1142 V38 L1187.0 12 L1232 38 V78 H1200" fill="none" stroke="#F2B33D" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    <rect class="lit l0" x="30" y="40" width="12" height="14" rx="2" fill="#8DB4F5"/>
+    <rect class="lit l1" x="168" y="50" width="12" height="14" rx="2" fill="#B9A2F5"/>
+    <circle cx="323" cy="50" r="5" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><circle cx="345" cy="50" r="5" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+    <rect class="lit l2" x="394" y="48" width="12" height="14" rx="2" fill="#F5A86B"/>
+    <rect class="lit l3" x="436" y="48" width="12" height="14" rx="2" fill="#F29BBB"/>
+    <rect class="lit l4" x="502" y="48" width="12" height="14" rx="2" fill="#6CCFD8"/>
+    <rect class="lit l5" x="544" y="48" width="12" height="14" rx="2" fill="#F2B33D"/>
+    <circle cx="605" cy="50" r="5" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><circle cx="627" cy="50" r="5" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+    <rect class="lit l0" x="688" y="56" width="12" height="14" rx="2" fill="#8DB4F5"/>
+    <rect class="lit l1" x="758" y="48" width="12" height="14" rx="2" fill="#B9A2F5"/>
+    <rect class="lit l2" x="800" y="48" width="12" height="14" rx="2" fill="#F5A86B"/>
+    <rect class="lit l3" x="862" y="48" width="12" height="14" rx="2" fill="#F29BBB"/>
+    <rect class="lit l4" x="904" y="48" width="12" height="14" rx="2" fill="#6CCFD8"/>
+    <rect class="lit l5" x="970" y="48" width="12" height="14" rx="2" fill="#F2B33D"/>
+    <rect class="lit l0" x="1012" y="48" width="12" height="14" rx="2" fill="#8DB4F5"/>
+    <rect class="lit l1" x="1082" y="44" width="12" height="14" rx="2" fill="#B9A2F5"/>
+    <rect class="lit l2" x="1160" y="48" width="12" height="14" rx="2" fill="#F5A86B"/>
+  </svg>
 </div>
 
-<main class="wrap">
-  <div class="pills" aria-label="Funksjoner">
-    <span class="pill c-board"><b></b>Oppslag</span>
-    <span class="pill c-polls"><b></b>Avstemninger</span>
-    <span class="pill c-shopping"><b></b>Handleliste</span>
-    <span class="pill c-calendar"><b></b>Kalender</span>
-    <span class="pill c-chores"><b></b>Vaskeliste</span>
-  </div>
+<main id="innhold">
+  <section id="uka" class="wrap">
+    <p class="eyebrow">En uke i kollektivet</p>
+    <h2 class="section-title">Seks rom i samme app. Ett for hver ting dere krangler om.</h2>
+    <p class="section-lead">Alt oppdateres for alle med en gang. Slik ser en vanlig uke ut når huset har Heimvis.</p>
 
-  <section id="funksjoner">
-    <h2 class="section-title">Mindre mas i gruppechatten.</h2>
-    <p class="section-lead">Alt som har med huset å gjøre, på ett sted. Endringer vises for alle med en gang.</p>
-    <div class="grid">
-      <article class="feature c-board wide">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-        <h3>Oppslagstavle</h3>
-        <p>Del beskjeder med hele huset. Kommenter, reager og fest det viktigste øverst, så ingenting drukner.</p>
-      </article>
-      <article class="feature c-polls">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 20V10M12 20V4M18 20v-6"/></svg></div>
-        <h3>Avstemninger</h3>
-        <p>Bestem ting sammen. Velg anonym avstemning når det trengs.</p>
-      </article>
-      <article class="feature c-shopping">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg></div>
-        <h3>Handleliste</h3>
-        <p>Én felles liste som oppdateres for alle mens du står i butikken.</p>
-      </article>
-      <article class="feature c-calendar">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
-        <h3>Kalender</h3>
-        <p>Fester, besøk og dugnad, så alle vet hva som skjer.</p>
-      </article>
-      <article class="feature c-chores">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
-        <h3>Vaskeliste</h3>
-        <p>Oppgaver som går på rundgang. Huk av når det er gjort.</p>
-      </article>
+    <ol class="week">
+      <li class="day c-chores" id="mandag">
+        <div>
+          <p class="day-name">Mandag</p>
+          <h3><small>Vaskeliste</small>Ny uke, ny tur. Ingen diskusjon.</h3>
+          <p>Oppgavene går på rundgang av seg selv. Alle ser hvem som har badet denne uka og hvem som tar søpla neste gang, uten regneark på kjøleskapet.</p>
+          <ul class="ticks">
+            <li>Ukentlig, annenhver uke eller månedlig</li>
+            <li>Huk av med ett trykk når det er gjort</li>
+            <li>Rekkefølgen er lik for alle og synlig for alle</li>
+          </ul>
+        </div>
+        <figure class="shot"><div class="phone"><img src="/img/vaskeliste.webp" alt="Vaskelista i Heimvis: Vaske badet er Ingrid sin tur, Ta ut søpla er Jonas sin tur." width="600" height="1304" loading="lazy"></div></figure>
+      </li>
+
+      <li class="day c-board" id="tirsdag">
+        <div>
+          <p class="day-name">Tirsdag</p>
+          <h3><small>Oppslag</small>«Rørleggeren kommer torsdag.»</h3>
+          <p>Det viktige drukner ikke mellom memes og bursdagshilsener. Legg ut en beskjed, fest den øverst, og la de andre kommentere og reagere.</p>
+          <ul class="ticks">
+            <li>Fest det viktigste øverst</li>
+            <li>Kommentarer og reaksjoner</li>
+            <li>Rapporter eller blokker hvis noe går over streken</li>
+          </ul>
+        </div>
+        <figure class="shot"><div class="phone"><img src="/img/oppslag.webp" alt="Oppslagstavla i Heimvis med beskjeder fra beboerne." width="600" height="1304" loading="lazy"></div></figure>
+      </li>
+
+      <li class="day c-shopping" id="onsdag">
+        <div>
+          <p class="day-name">Onsdag</p>
+          <h3><small>Handleliste</small>Jonas står på Rema. Du trenger kaffe.</h3>
+          <p>Legg til kaffe hjemmefra, så dukker den opp på telefonen hans før han er ved kassa. Én liste for hele huset, ikke fem halve.</p>
+          <ul class="ticks">
+            <li>Oppdateres for alle med en gang</li>
+            <li>Huk av mens du handler</li>
+            <li>Fjern alt som er kjøpt med ett trykk</li>
+          </ul>
+        </div>
+        <figure class="shot"><div class="phone"><img src="/img/handleliste.webp" alt="Den felles handlelista i Heimvis." width="600" height="1304" loading="lazy"></div></figure>
+      </li>
+
+      <li class="day c-polls" id="fredag">
+        <div>
+          <p class="day-name">Fredag</p>
+          <h3><small>Avstemninger</small>Ny sofa til stua? Stem, ikke skriv 140 meldinger.</h3>
+          <p>Ta avgjørelsen der alle ser den, og der den blir liggende. Velg anonym avstemning når temaet er ømtålig, som husleie eller hvem som skal få det største rommet.</p>
+          <ul class="ticks">
+            <li>Anonyme avstemninger når det trengs</li>
+            <li>Hjem-skjermen viser hva som venter på din stemme</li>
+          </ul>
+        </div>
+        <figure class="shot"><div class="phone"><img src="/img/avstemninger.webp" alt="Avstemninger i Heimvis, blant annet om ny sofa til stua." width="600" height="1304" loading="lazy"></div></figure>
+      </li>
+
+      <li class="day c-calendar" id="lordag">
+        <div>
+          <p class="day-name">Lørdag</p>
+          <h3><small>Kalender</small>Fest klokka 21. Trikken går 20.42.</h3>
+          <p>Legg inn fester, besøk og dugnad, så alle vet hva som skjer. Heimvis viser også kollektivruta fra kollektivet og fram, med data fra Entur for hele Norge.</p>
+          <ul class="ticks">
+            <li>Felles kalender for huset</li>
+            <li>Kollektivrute til hver hendelse</li>
+            <li>Det som skjer snart, vises på hjem-skjermen</li>
+          </ul>
+        </div>
+        <figure class="shot"><div class="phone"><img src="/img/kalender.webp" alt="Kalenderen i Heimvis med felles middag, filmkveld og pizzakveld." width="600" height="1304" loading="lazy"></div></figure>
+      </li>
+
+      <li class="day c-home" id="sondag">
+        <div>
+          <p class="day-name">Søndag</p>
+          <h3><small>Hjem</small>Alt som gjelder deg, på én skjerm.</h3>
+          <p>Oppgavene dine, det som skjer de neste dagene, avstemninger du ikke har svart på og de siste oppslagene. Åpne appen, se hva som gjelder, lukk appen.</p>
+        </div>
+        <figure class="shot"><div class="phone"><img src="/img/hjem.webp" alt="Hjem-skjermen i Heimvis: oppgaver, kommende hendelser og avstemninger." width="600" height="1304" loading="lazy"></div></figure>
+      </li>
+    </ol>
+  </section>
+
+  <section id="chat" class="wrap">
+    <p class="eyebrow">Hvorfor ikke bare gruppechatten?</p>
+    <h2 class="section-title">Chatten er for memes. Huset trenger noe som husker.</h2>
+    <p class="section-lead">Behold chatten til det den er god på. Det som skal huskes, deles eller bestemmes, hører hjemme i Heimvis.</p>
+    <div class="versus">
+      <div class="panel panel-chat">
+        <h3>Gruppechatten, onsdag</h3>
+        <ul class="bubbles">
+          <li><b>Amina</b>hvem tok siste melka??</li>
+          <li class="me">ikke meg</li>
+          <li><b>Jonas</b>har noen vaska badet denne uka</li>
+          <li class="lost"><b>Kari</b>fest lørdag? 👍 👍 👍</li>
+          <li><b>Ingrid</b>hva bestemte vi om sofaen egentlig</li>
+          <li><b>Jonas</b>KOMMER RØRLEGGEREN I DAG??</li>
+        </ul>
+      </div>
+      <div class="panel panel-heim">
+        <h3><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#1E2A3F"/><g transform="scale(.4)"><path d="M22 84V44L35 26L50 40L65 26L78 44V84Z" fill="none" stroke="#F2B33D" stroke-width="5" stroke-linejoin="round"/><circle cx="39" cy="56" r="8" fill="none" stroke="#FFFFFF" stroke-width="5"/><circle cx="61" cy="56" r="8" fill="none" stroke="#FFFFFF" stroke-width="5"/></g></svg>Heimvis, samme onsdag</h3>
+        <ul class="rows">
+          <li class="w-shopping"><b>Melk</b><span>På handlelista, lagt til av Amina</span></li>
+          <li class="w-chores"><b>Vaske badet</b><span>Ingrid sin tur, frist søndag</span></li>
+          <li class="w-calendar"><b>Fest lørdag kl. 21</b><span>I kalenderen, med rute dit</span></li>
+          <li class="w-polls"><b>Ny sofa til stua</b><span>4 av 5 har stemt</span></li>
+          <li class="w-board"><b>Rørlegger torsdag kl. 10</b><span>Festet oppslag</span></li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section>
-    <h2 class="section-title">Trygt fra bunnen av.</h2>
-    <p class="section-lead">Det dere deler i huset, blir i huset.</p>
+  <section id="trygt" class="wrap">
     <div class="trust">
-      <div><h3>Bare dere ser det</h3><p>Kun medlemmene i husstanden ser innholdet. Tilgangen håndheves i databasen, ikke bare i appen.</p></div>
-      <div><h3>Lagret i EU</h3><p>Dataene lagres i EU/EØS, og all trafikk er kryptert.</p></div>
-      <div><h3>Ingen reklame</h3><p>Ingen sporing, ingen salg av data. Last ned eller slett dataene dine når du vil.</p></div>
+      <p class="eyebrow">Personvern</p>
+      <h2 class="section-title">Det som skjer i kollektivet, blir i kollektivet.</h2>
+      <p class="section-lead">Heimvis er laget av en som jobber med informasjonssikkerhet. Personvern er ikke en innstilling, det er sånn appen er bygget.</p>
+      <ul class="trust-grid">
+        <li><h3>Bare dere ser det</h3><p>Kun medlemmene av kollektivet ser innholdet. Tilgangen sjekkes i databasen for hver forespørsel, ikke bare i appen.</p></li>
+        <li><h3>Ingen reklame, ingen sporing</h3><p>Vi selger ikke data, viser ikke annonser og følger deg ikke rundt på nettet.</p></li>
+        <li><h3>Lagret i EU</h3><p>Dataene ligger på servere i EU/EØS, og all trafikk er kryptert.</p></li>
+        <li><h3>Ingen passord å lekke</h3><p>Du logger inn med en engangskode på e-post. Det finnes ikke noe passord som kan gjettes eller gjenbrukes.</p></li>
+        <li><h3>Dine data er dine</h3><p>Last ned alt du har lagt inn, eller slett kontoen, rett fra innstillingene i appen.</p></li>
+        <li><h3>Åpen om sikkerhet</h3><p>Finner du et sikkerhetshull, vil vi gjerne høre det. Se <a href="/.well-known/security.txt">security.txt</a>.</p></li>
+      </ul>
+      <div class="proof">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F2B33D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+        <p><strong>Sjekk selv:</strong> denne nettsiden setter ingen informasjonskapsler, kjører ingen JavaScript og sender ingenting til tredjeparter. Fonten ligger på vår egen server. Les hele <a href="/personvern/">personvernerklæringen</a>.</p>
+      </div>
     </div>
   </section>
 
-  <div class="banner">
-    <h2>Klar for et ryddigere kollektiv?</h2>
-    <p>Heimvis kommer snart i App Store.</p>
-    <div class="actions"><a class="btn btn-dark" href="/support/">Kontakt oss</a></div>
-  </div>
+  <section id="kom-i-gang" class="wrap">
+    <p class="eyebrow">Kom i gang</p>
+    <h2 class="section-title">Hele kollektivet er inne på fem minutter.</h2>
+    <p class="section-lead">Ingen konto å sette opp på forhånd, ingen passord å huske.</p>
+    <ol class="steps">
+      <li><h3>Last ned Heimvis</h3><p>Logg inn med e-postadressen din. Du får en kode på e-post, og det er alt.</p></li>
+      <li><h3>Lag kollektivet</h3><p>Gi det et navn, og legg gjerne inn adressen, så får dere kollektivrute til hendelser.</p></li>
+      <li><h3>Del lenken</h3><p>Send invitasjonslenken i gruppechatten (en siste gang). De andre trykker på den og er med.</p></li>
+    </ol>
+  </section>
+
+  <section id="sporsmal" class="wrap">
+    <div class="faq-wrap">
+      <div>
+        <p class="eyebrow">Spørsmål og svar</p>
+        <h2 class="section-title">Det folk lurer på.</h2>
+        <p class="section-lead">Finner du ikke svaret? Skriv til <!--email_off--><a href="mailto:support@heimvis.no">support@heimvis.no</a><!--/email_off-->.</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Hva koster Heimvis?</summary>
+          <p>Heimvis er gratis. Det er ingen reklame og ingen kjøp i appen.</p>
+        </details>
+        <details>
+          <summary>Når kan jeg laste ned appen?</summary>
+          <p>Heimvis kommer i App Store i januar 2027, for iPhone. Vil du ha beskjed når den er ute, send en e-post til <!--email_off--><a href="mailto:support@heimvis.no?subject=Gi%20meg%20beskjed%20n%C3%A5r%20Heimvis%20er%20ute">support@heimvis.no</a><!--/email_off-->.</p>
+        </details>
+        <details>
+          <summary>Finnes Heimvis for Android?</summary>
+          <p>Ikke ennå. Vi starter med iPhone, og Android kommer etterpå.</p>
+        </details>
+        <details>
+          <summary>Hvordan blir de andre med?</summary>
+          <p>Den som lager kollektivet, deler en invitasjonslenke eller en kode. Trykk på lenken eller skriv inn koden, logg inn, og du er med.</p>
+        </details>
+        <details>
+          <summary>Hva skjer når noen flytter ut?</summary>
+          <p>Du kan selv forlate kollektivet i innstillingene, og en admin kan fjerne en beboer. Den som flytter inn, får en ny invitasjon.</p>
+        </details>
+        <details>
+          <summary>Hvem ser det jeg skriver?</summary>
+          <p>Bare de som er med i kollektivet ditt. Ingen andre brukere kan se det, og vi bruker det aldri til reklame. Les mer i <a href="/personvern/">personvernerklæringen</a>.</p>
+        </details>
+        <details>
+          <summary>Kan vi dele utgifter eller få varsler?</summary>
+          <p>Ikke ennå. Varsler og deling av utgifter er det første vi jobber med etter lansering. Si gjerne fra hva du savner, så prioriterer vi etter det.</p>
+        </details>
+        <details>
+          <summary>Hvem kan bruke Heimvis?</summary>
+          <p>Alle som bor sammen og er fylt 13 år: studentkollektiv, hybelhus, bofellesskap eller to venner i en leilighet. Appen finnes på norsk og engelsk.</p>
+        </details>
+        <details>
+          <summary>Hvordan sletter jeg kontoen?</summary>
+          <p>I appen: Innstillinger → Personvern → Slett konto. Der kan du også laste ned dataene dine først. Se også <a href="/support/">kontakt og hjelp</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 Heimvis</span>
-    <nav aria-label="Bunnmeny"><a href="/personvern/">Personvern</a><a href="/vilkar/">Vilkår</a><a href="/support/">Kontakt</a><a href="/.well-known/security.txt">security.txt</a></nav>
+<div class="night closing">
+  <div class="wrap closing-inner">
+    <h2>Klar for en roligere gruppechat?</h2>
+    <p>Heimvis kommer i App Store i januar. Gratis, uten reklame og uten sporing.</p>
+    <div class="actions">
+      <span class="store" aria-label="Kommer i App Store i januar 2027">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>
+        <span><small>Kommer i januar til</small><b>App Store</b></span>
+      </span>
+      <!--email_off--><a class="link-arrow" href="mailto:support@heimvis.no?subject=Gi%20meg%20beskjed%20n%C3%A5r%20Heimvis%20er%20ute">Gi meg beskjed når den er ute</a><!--/email_off-->
+    </div>
   </div>
-</footer>
+  <svg class="skyline" viewBox="0 0 1200 82" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 78 H10 V30 H62 V78 H80 V42 L108.0 24 L136 42 V78 H146 V42 L174.0 20 L202 42 V78 H220 V48 L252.0 30 L284 48 V78 H302 V38 L317 16 L334 30 L351 16 L366 38 V78 H376 V38 L421.0 12 L466 38 V78 H484 V38 L529.0 12 L574 38 V78 H584 V38 L599 16 L616 30 L633 16 L648 38 V78 H658 V48 L694.0 26 L730 48 V78 H740 V38 L785.0 12 L830 38 V78 H844 V38 L889.0 12 L934 38 V78 H952 V38 L997.0 12 L1042 38 V78 H1052 V36 L1088.0 18 L1124 36 V78 H1142 V38 L1187.0 12 L1232 38 V78 H1200" fill="none" stroke="#F2B33D" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    <rect class="lit l0" x="30" y="40" width="12" height="14" rx="2" fill="#8DB4F5"/>
+    <rect class="lit l1" x="168" y="50" width="12" height="14" rx="2" fill="#B9A2F5"/>
+    <circle cx="323" cy="50" r="5" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><circle cx="345" cy="50" r="5" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+    <rect class="lit l2" x="394" y="48" width="12" height="14" rx="2" fill="#F5A86B"/>
+    <rect class="lit l3" x="436" y="48" width="12" height="14" rx="2" fill="#F29BBB"/>
+    <rect class="lit l4" x="502" y="48" width="12" height="14" rx="2" fill="#6CCFD8"/>
+    <rect class="lit l5" x="544" y="48" width="12" height="14" rx="2" fill="#F2B33D"/>
+    <circle cx="605" cy="50" r="5" fill="none" stroke="#FFFFFF" stroke-width="2.2"/><circle cx="627" cy="50" r="5" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+    <rect class="lit l0" x="688" y="56" width="12" height="14" rx="2" fill="#8DB4F5"/>
+    <rect class="lit l1" x="758" y="48" width="12" height="14" rx="2" fill="#B9A2F5"/>
+    <rect class="lit l2" x="800" y="48" width="12" height="14" rx="2" fill="#F5A86B"/>
+    <rect class="lit l3" x="862" y="48" width="12" height="14" rx="2" fill="#F29BBB"/>
+    <rect class="lit l4" x="904" y="48" width="12" height="14" rx="2" fill="#6CCFD8"/>
+    <rect class="lit l5" x="970" y="48" width="12" height="14" rx="2" fill="#F2B33D"/>
+    <rect class="lit l0" x="1012" y="48" width="12" height="14" rx="2" fill="#8DB4F5"/>
+    <rect class="lit l1" x="1082" y="44" width="12" height="14" rx="2" fill="#B9A2F5"/>
+    <rect class="lit l2" x="1160" y="48" width="12" height="14" rx="2" fill="#F5A86B"/>
+  </svg>
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Heimvis · Laget i Norge · <span lang="en">A Norwegian app for shared homes, in Norwegian and English.</span></p>
+      <nav aria-label="Bunnmeny"><a href="/personvern/">Personvern</a><a href="/vilkar/">Vilkår</a><a href="/support/">Kontakt</a><a href="/.well-known/security.txt">security.txt</a></nav>
+    </div>
+  </footer>
+</div>
 </body>
 </html>

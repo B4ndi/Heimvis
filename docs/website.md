@@ -5,7 +5,15 @@ Static website in `site/` (no build step, no JavaScript) served by **Cloudflare 
 Pages: home, `/personvern/` (privacy), `/vilkar/` (terms), `/support/`, `/.well-known/security.txt`.
 
 Universal links: `/.well-known/apple-app-site-association` (served as `application/json` by `_headers`) lets the iOS app open `https://heimvis.no/bli-med/CODE`. Without the app, `_redirects` rewrites those URLs to the fallback page `/bli-med/` (noindex, not cached). The AASA must be served from the apex without redirects.
-Security headers are in `_headers` (strict CSP, HSTS, no framing).
+Security headers are in `_headers` (strict CSP, HSTS, no framing). The CSP allows only same-origin styles, images and fonts, and no inline `style=""` attributes, so every style lives in `style.css`.
+
+## Design
+
+"Huset om natta": night blue `#141C2B`/`#1E2A3F`, lamp gold `#F2B33D`, paper `#F7F1E6`, ink `#1A2233`, and the app's feature colours as lit windows. Headings use Bricolage Grotesque (OFL, self-hosted in `fonts/`, latin subset incl. æøå); body text uses the system font. Shared with the app (`src/constants/theme.ts`). App screenshots in `img/` are 600 px wide WebP made from the App Store screenshots in the owl-house look (PR #24); replace them when the app changes. `og.jpg` is rendered from HTML (night background, owl house, skyline).
+
+## At launch
+
+Swap the two `<span class="store">` elements on the home page (and the one on `/bli-med/`) for `<a class="store" href="https://apps.apple.com/no/app/heimvis/id6840007298">`, and change "Kommer i januar til" to "Last ned i". Update the FAQ answer "Når kan jeg laste ned appen?".
 
 Cloudflare rewrites HTML on the way out unless told not to. The CSP blocks the scripts it injects, so:
 - Every e-mail address (link or plain text) is wrapped in `<!--email_off-->…<!--/email_off-->`. Without it, Email Address Obfuscation replaces the address with "[email protected]" and the decoder script is blocked. Keep the wrapper on new addresses, or turn the feature off (Security → Settings → Email Address Obfuscation).
