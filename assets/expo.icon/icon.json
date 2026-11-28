@@ -1,13 +1,13 @@
 {
   "fill": {
-    "automatic-gradient": "extended-srgb:0.16471,0.49804,0.37255,1.00000"
+    "automatic-gradient": "extended-srgb:0.11765,0.16471,0.24706,1.00000"
   },
   "groups": [
     {
       "layers": [
         {
-          "image-name": "house.svg",
-          "name": "house",
+          "image-name": "owl.svg",
+          "name": "owl",
           "position": {
             "scale": 1,
             "translation-in-points": [
@@ -22,7 +22,7 @@
         "opacity": 0.5
       },
       "translucency": {
-        "enabled": true,
+        "enabled": false,
         "value": 0.5
       }
     }
