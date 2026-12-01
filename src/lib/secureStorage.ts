@@ -50,14 +50,19 @@ const nativeStorage = {
   async getItem(key: string): Promise<string | null> {
     const sealed = await AsyncStorage.getItem(PREFIX + key);
     if (!sealed) return null;
+    // A locked iOS Keychain can reject a read. Preserve the session so it
+    // can be read again after unlock.
+    const stored = await SecureStore.getItemAsync(keyName(key), SECURE_OPTS);
+    if (!stored) {
+      await AsyncStorage.removeItem(PREFIX + key);
+      return null;
+    }
     try {
-      const stored = await SecureStore.getItemAsync(keyName(key), SECURE_OPTS);
-      if (!stored) throw new Error('missing key');
       const aesKey = await AESEncryptionKey.import(stored, 'base64');
       const plain = await aesDecryptAsync(AESSealedData.fromCombined(sealed), aesKey, { output: 'base64' });
       return base64ToUtf8(plain);
     } catch {
-      // Key lost (e.g. restored backup on a new device) or data tampered with.
+      // Discard invalid key material or ciphertext.
       await nativeStorage.removeItem(key);
       return null;
     }

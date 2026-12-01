@@ -19,10 +19,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const qc = useQueryClient();
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-      setReady(true);
-    });
+    supabase.auth.getSession().then(
+      ({ data }) => {
+        setSession(data.session);
+        setReady(true);
+      },
+      () => setReady(true),
+    );
     const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
       setSession(s);
       // never let cached data from one account be shown to another
