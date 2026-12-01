@@ -1,0 +1,48 @@
+name: Publish production app update
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: heimvis-production-update
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test -- --ci --runInBand
+      - name: Check Expo access and production configuration
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [[ -z "$EXPO_TOKEN" ]]; then
+            echo "::error::EXPO_TOKEN is missing from the GitHub production environment."
+            exit 1
+          fi
+          npx --yes eas-cli@27.11.0 whoami
+          npx --yes eas-cli@27.11.0 env:exec production \
+            'node -e "const { EXPO_PUBLIC_SUPABASE_URL: url, EXPO_PUBLIC_SUPABASE_KEY: key } = process.env; if (!url?.startsWith(\"https://\") || !key) { console.error(\"Missing production Supabase configuration in EAS.\"); process.exit(1); }"' \
+            --non-interactive
+      - name: Publish to EAS production
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          npx --yes eas-cli@27.11.0 update \
+            --channel production --environment production --platform all \
+            --message "Heimvis production update for ${GITHUB_SHA::7}" --non-interactive
