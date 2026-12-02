@@ -153,6 +153,9 @@ export const nb = {
     checkedBy: (name: string) => `Kjøpt av ${name}`,
   },
   calendar: {
+    chore: 'Oppgave',
+    eventCount: (n: number) => n === 1 ? '1 hendelse' : `${n} hendelser`,
+    choreCount: (n: number) => n === 1 ? '1 oppgave' : `${n} oppgaver`,
     new: 'Ny hendelse',
     editTitle: 'Rediger hendelse',
     title: 'Tittel',

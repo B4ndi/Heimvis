@@ -17,12 +17,13 @@ import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { MeButton } from '@/components/MeButton';
-import { AddButton, Button, Card, Empty, ErrorText, FeatureHeader, IconButton, Row, Screen, Txt, useColors, useFeatureColors } from '@/components/ui';
+import { AddButton, Button, Card, Empty, ErrorText, FeatureHeader, IconButton, Loading, Row, Screen, Txt, useColors, useFeatureColors } from '@/components/ui';
 import { useEventMutations, useEvents } from '@/features/calendar';
+import { choreAssignee, useChores } from '@/features/chores';
 import { t } from '@/i18n';
 import { fmt } from '@/lib/dates';
 import { userMessage } from '@/lib/errors';
-import type { CalendarEvent } from '@/lib/types';
+import type { CalendarEvent, Chore } from '@/lib/types';
 import { useUserId } from '@/providers/AuthProvider';
 import { useHousehold, useHouseholdId } from '@/providers/HouseholdProvider';
 
@@ -33,6 +34,7 @@ export default function Calendar() {
   const me = useUserId();
   const c = useColors();
   const f = useFeatureColors('calendar');
+  const choreColors = useFeatureColors('chores');
   const { nameOf, isAdmin } = useHousehold();
   const [month, setMonth] = useState(() => startOfMonth(new Date()));
   const [selected, setSelected] = useState(() => startOfDay(new Date()));
@@ -42,6 +44,7 @@ export default function Calendar() {
   const days = eachDayOfInterval({ start: gridStart, end: gridEnd });
   const events = useEvents(hh, gridStart, addDays(gridEnd, 1));
   const m = useEventMutations(hh);
+  const chores = useChores(hh);
 
   // Which events touch which day (multi-day events show on every day they span)
   const byDay = new Map<string, CalendarEvent[]>();
@@ -52,7 +55,17 @@ export default function Calendar() {
       byDay.set(k, [...(byDay.get(k) ?? []), e]);
     }
   }
-  const dayEvents = byDay.get(fmt.isoDate(selected)) ?? [];
+  // next_due is a household calendar date, so compare date strings without converting time zones.
+  const choresByDay = new Map<string, Chore[]>();
+  for (const chore of chores.data ?? []) {
+    const scheduled = choresByDay.get(chore.next_due) ?? [];
+    scheduled.push(chore);
+    choresByDay.set(chore.next_due, scheduled);
+  }
+  const selectedDate = fmt.isoDate(selected);
+  const dayEvents = byDay.get(selectedDate) ?? [];
+  const dayChores = choresByDay.get(selectedDate) ?? [];
+  const loading = events.isLoading || chores.isLoading;
 
   return (
     <Screen feature="calendar">
@@ -91,6 +104,12 @@ export default function Calendar() {
           {days.map((d) => {
             const k = fmt.isoDate(d);
             const count = byDay.get(k)?.length ?? 0;
+            const choreCount = choresByDay.get(k)?.length ?? 0;
+            const dayLabel = [
+              fmt.dayLabel(d),
+              count ? t.calendar.eventCount(count) : null,
+              choreCount ? t.calendar.choreCount(choreCount) : null,
+            ].filter(Boolean).join(', ');
             const sel = isSameDay(d, selected);
             const inMonth = isSameMonth(d, month);
             const today = isToday(d);
@@ -98,7 +117,7 @@ export default function Calendar() {
               <Pressable
                 key={k}
                 role="button"
-                aria-label={`${fmt.dayLabel(d)}${count ? `, ${count}` : ''}`}
+                aria-label={dayLabel}
                 aria-selected={sel}
                 onPress={() => {
                   setSelected(d);
@@ -125,9 +144,10 @@ export default function Calendar() {
                   </Text>
                 </View>
                 <View style={{ flexDirection: 'row', gap: 3, height: 6, marginTop: 2 }}>
-                  {Array.from({ length: Math.min(count, 3) }).map((_, i) => (
+                  {Array.from({ length: Math.min(count, choreCount ? 2 : 3) }).map((_, i) => (
                     <View key={i} style={{ width: 5, height: 5, borderRadius: 3, backgroundColor: f.fg }} />
                   ))}
+                  {choreCount > 0 ? <View style={{ width: 5, height: 5, backgroundColor: choreColors.fg }} /> : null}
                 </View>
               </Pressable>
             );
@@ -139,7 +159,23 @@ export default function Calendar() {
         {fmt.dayLabel(selected)}
       </Txt>
       {events.error ? <ErrorText message={userMessage(events.error)} /> : null}
-      {dayEvents.length === 0 ? <Empty icon="calendar-clear-outline" text={t.calendar.empty} /> : null}
+      {chores.error ? <ErrorText message={userMessage(chores.error)} /> : null}
+      {loading ? <Loading /> : null}
+      {!loading && !events.error && !chores.error && dayEvents.length === 0 && dayChores.length === 0 ? <Empty icon="calendar-clear-outline" text={t.calendar.empty} /> : null}
+
+      {dayChores.map((chore) => {
+        const assignee = choreAssignee(chore);
+        return (
+          <Card key={chore.id} style={{ flexDirection: 'row', gap: 14, alignItems: 'flex-start' }}>
+            <View style={{ width: 4, alignSelf: 'stretch', borderRadius: 2, backgroundColor: choreColors.fg }} />
+            <View style={{ flex: 1, gap: 2 }}>
+              <Txt style={{ color: choreColors.fg, fontWeight: '700', fontSize: 13 }}>{t.calendar.chore}</Txt>
+              <Txt variant="heading">{chore.title}</Txt>
+              {assignee ? <Txt variant="small">{t.chores.whoseTurn(nameOf(assignee))}</Txt> : null}
+            </View>
+          </Card>
+        );
+      })}
 
       {dayEvents.map((e) => {
         const canEdit = e.created_by === me || isAdmin;
