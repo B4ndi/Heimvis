@@ -2,6 +2,11 @@ name: Build and upload iOS to App Store Connect
 
 on:
   workflow_dispatch:
+    inputs:
+      build_id:
+        description: Existing EAS iOS build ID to upload (leave blank to build a new binary)
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -28,8 +33,17 @@ jobs:
       - run: npm run lint
       - run: npm test -- --ci --runInBand
       - name: Build and submit with EAS
+        if: inputs.build_id == ''
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: |
           npx --yes eas-cli@27.11.0 build --platform ios --profile production \
             --auto-submit-with-profile production --non-interactive --wait
+      - name: Submit existing iOS build
+        if: inputs.build_id != ''
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          EAS_BUILD_ID: ${{ inputs.build_id }}
+        run: |
+          npx --yes eas-cli@27.11.0 submit --platform ios --profile production \
+            --id "$EAS_BUILD_ID" --non-interactive --wait
