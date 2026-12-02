@@ -129,7 +129,7 @@ h1, h2, h3, .display { font-family: var(--display); font-optical-sizing: auto; }
 .lead strong { color: var(--moon); font-weight: 650; }
 .actions { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
 
-/* App Store button. Until launch it is a <span>; at launch swap to an <a> (see docs/website.md). */
+/* App Store button. */
 .store { display: inline-flex; align-items: center; gap: .7rem; padding: .7rem 1.3rem .7rem 1rem; border-radius: 14px; background: #000; color: #fff; text-decoration: none; border: 1.5px solid rgba(255, 255, 255, .28); line-height: 1.1; }
 .store svg { width: 26px; height: 26px; flex: none; }
 .store small { display: block; font-size: .72rem; font-weight: 500; opacity: .8; }
