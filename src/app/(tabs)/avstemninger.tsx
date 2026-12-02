@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
@@ -15,6 +15,10 @@ import { useHousehold, useHouseholdId } from '@/providers/HouseholdProvider';
 export default function Polls() {
   const hh = useHouseholdId();
   const q = usePolls(hh);
+  const { poll } = useLocalSearchParams<{ poll?: string }>();
+  const polls = q.data?.polls;
+  const selected = polls?.find((entry) => entry.id === poll);
+  const ordered = selected ? [selected, ...polls!.filter((entry) => entry.id !== selected.id)] : polls;
 
   return (
     <Screen feature="polls">
@@ -35,7 +39,7 @@ export default function Polls() {
           text={t.polls.empty}
           action={{ label: t.polls.new, icon: 'add', onPress: () => router.push('/ny-avstemning') }}
         /> : null}
-      {q.data?.polls.map((p) => <PollCard key={p.id} poll={p} votes={q.data.votes.filter((v) => v.poll_id === p.id)} />)}
+      {ordered?.map((p) => <PollCard key={p.id} poll={p} votes={(q.data?.votes ?? []).filter((v) => v.poll_id === p.id)} />)}
     </Screen>
   );
 }

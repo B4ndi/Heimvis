@@ -32,6 +32,12 @@ export const schemas = {
   timezone: z.string().trim().min(1).max(64).regex(/^[A-Za-z0-9_+/-]+$/),
 };
 
+export function parseInviteInput(input: string) {
+  const linkCode = input.match(/\/bli-med\/([A-Z2-9-]+)(?=$|[\s/?#.,!>)])/i)?.[1];
+  const labeledCode = input.match(/(?:^|\n)\s*(?:kode|code):\s*([A-Z2-9-]+)(?=$|\s)/i)?.[1];
+  return schemas.inviteCode.safeParse(linkCode ?? labeledCode ?? input);
+}
+
 /** Format a normalised code as XXXXX-XXXXX for display. */
 export function formatCode(code: string): string {
   const c = code.toUpperCase().replace(/[^A-Z0-9]/g, '');

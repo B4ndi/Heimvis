@@ -20,6 +20,25 @@ export function useChores(hh: string) {
   });
 }
 
+export function useChoreHistory(hh: string, enabled: boolean) {
+  return useQuery({
+    queryKey: ['chores', hh, 'history'],
+    enabled,
+    queryFn: async () => {
+      const { data, error } = await supabase.from('chore_completions')
+        .select('id, completed_by, completed_at, chores(title)')
+        .eq('household_id', hh).order('completed_at', { ascending: false }).limit(20);
+      if (error) throw error;
+      return data as unknown as {
+        id: string;
+        completed_by: string | null;
+        completed_at: string;
+        chores: { title: string } | null;
+      }[];
+    },
+  });
+}
+
 /** Easter egg: "Zoot" / "Påfyll" (any case) get the cloud card. */
 export function isZootChore(title: string): boolean {
   return /^\s*(zoot|påfyll)\s*$/i.test(title);

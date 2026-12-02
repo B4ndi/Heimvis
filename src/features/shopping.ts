@@ -54,6 +54,15 @@ export function useShoppingMutations(hh: string) {
       },
       onSuccess: () => qc.invalidateQueries({ queryKey: ['shopping_lists', hh] }),
     }),
+    renameList: useMutation({
+      mutationFn: async ({ id, name }: { id: string; name: string }) => {
+        const { error } = await supabase.from('shopping_lists')
+          .update({ name: schemas.listName.parse(name) }).eq('id', id).eq('household_id', hh)
+          .select('id').single();
+        if (error) throw error;
+      },
+      onSuccess: () => qc.invalidateQueries({ queryKey: ['shopping_lists', hh] }),
+    }),
     archiveList: useMutation({
       mutationFn: async (id: string) => {
         const { error } = await supabase.from('shopping_lists').update({ archived: true }).eq('id', id);

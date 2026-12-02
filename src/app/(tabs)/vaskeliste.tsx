@@ -7,7 +7,7 @@ import { MeButton } from '@/components/MeButton';
 import { ActionSheet, AddButton, Button, Card, Empty, ErrorText, FeatureHeader, FeatureScope, IconButton, Loading, Row, Screen, Txt, useFeatureColors } from '@/components/ui';
 import { ZootBackdrop, ZootTagline } from '@/components/Zoot';
 import { Zoot } from '@/constants/theme';
-import { choreAssignee, isZootChore, useChoreMutations, useChores } from '@/features/chores';
+import { choreAssignee, isZootChore, useChoreHistory, useChoreMutations, useChores } from '@/features/chores';
 import { t } from '@/i18n';
 import { fmt, todayIn } from '@/lib/dates';
 import { userMessage } from '@/lib/errors';
@@ -21,6 +21,8 @@ export default function Chores() {
   const { nameOf, isAdmin, active } = useHousehold();
   const today = todayIn(active?.households.timezone); // the database's "today" for chores
   const chores = useChores(hh);
+  const [showHistory, setShowHistory] = useState(false);
+  const history = useChoreHistory(hh, showHistory);
   const m = useChoreMutations(hh);
   // "…" menu per chore, and a confirmation before deleting (its rotation is lost)
   const [menu, setMenu] = useState<{ id: string; title: string; canDelete: boolean; step: 'menu' | 'delete' } | null>(null);
@@ -39,10 +41,16 @@ export default function Chores() {
     }
   }
 
-  // Your turn first, then by due date
+  // Within each due-date group, show the next deadline first.
   const sorted = [...(chores.data ?? [])].sort(
-    (a, b) => Number(choreAssignee(b) === me) - Number(choreAssignee(a) === me) || a.next_due.localeCompare(b.next_due),
+    (a, b) => a.next_due.localeCompare(b.next_due) || Number(choreAssignee(b) === me) - Number(choreAssignee(a) === me),
   );
+
+  const groups = [
+    { title: t.chores.overdue, tasks: sorted.filter((task) => task.next_due < today) },
+    { title: t.common.today, tasks: sorted.filter((task) => task.next_due === today) },
+    { title: t.chores.upcoming, tasks: sorted.filter((task) => task.next_due > today) },
+  ];
 
   return (
     <Screen feature="chores">
@@ -67,48 +75,51 @@ export default function Chores() {
         />
       ) : null}
 
-      {sorted.map((ch) => {
-        const who = choreAssignee(ch);
-        const mine = who === me;
-        const overdue = ch.next_due < today;
-        const zoot = isZootChore(ch.title);
-        const accent = zoot ? Zoot.accent : f.fg;
-        return (
-          <FeatureScope key={ch.id} feature={zoot ? 'zoot' : 'chores'}>
-            <Card tint={zoot ? Zoot.card : mine ? f.bg : undefined} style={{ gap: 12, overflow: 'hidden' }}>
-              {zoot ? <ZootBackdrop /> : null}
-              <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                <View style={{ flex: 1, gap: 2 }}>
-                  <Txt variant="heading" style={[{ fontSize: 18 }, zoot && { color: Zoot.text }]}>
-                    {ch.title}
-                  </Txt>
-                  <Txt variant={overdue ? 'error' : 'small'} style={zoot ? { color: overdue ? Zoot.overdue : Zoot.muted } : undefined}>
-                    {t.chores.rec[ch.recurrence]} · {overdue ? `${t.chores.overdue} · ` : ''}
-                    {t.chores.due(fmt.date(ch.next_due))}
-                  </Txt>
-                  {zoot ? <ZootTagline seed={ch.id} /> : null}
-                </View>
-                <IconButton
-                  icon="ellipsis-horizontal"
-                  label={`${t.moderation.more}: ${ch.title}`}
-                  size={20}
-                  color={zoot ? Zoot.muted : undefined}
-                  onPress={() => setMenu({ id: ch.id, title: ch.title, canDelete: ch.created_by === me || isAdmin, step: 'menu' })}
-                />
-              </Row>
+      {groups.filter((group) => group.tasks.length > 0).map(({ title, tasks }) => (
+        <View key={title} style={{ gap: 12 }}>
+          <Txt variant="heading" accessibilityRole="header">{title}</Txt>
+          {tasks.map((ch) => {
+            const who = choreAssignee(ch);
+            const mine = who === me;
+            const overdue = ch.next_due < today;
+            const zoot = isZootChore(ch.title);
+            const accent = zoot ? Zoot.accent : f.fg;
+            return (
+              <FeatureScope key={ch.id} feature={zoot ? 'zoot' : 'chores'}>
+                <Card tint={zoot ? Zoot.card : undefined} style={{ gap: 12, overflow: 'hidden' }}>
+                  {zoot ? <ZootBackdrop /> : null}
+                  <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                    <View style={{ flex: 1, gap: 2 }}>
+                      <Txt variant="heading" style={[{ fontSize: 18 }, zoot && { color: Zoot.text }]}>
+                        {ch.title}
+                      </Txt>
+                      <Txt variant={overdue ? 'error' : 'small'} style={zoot ? { color: overdue ? Zoot.overdue : Zoot.muted } : undefined}>
+                        {t.chores.rec[ch.recurrence]} · {overdue ? `${t.chores.overdue} · ` : ''}
+                        {t.chores.due(fmt.date(ch.next_due))}
+                      </Txt>
+                      {zoot ? <ZootTagline seed={ch.id} /> : null}
+                    </View>
+                    <IconButton
+                      icon="ellipsis-horizontal"
+                      label={`${t.moderation.more}: ${ch.title}`}
+                      size={20}
+                      color={zoot ? Zoot.muted : undefined}
+                      onPress={() => setMenu({ id: ch.id, title: ch.title, canDelete: ch.created_by === me || isAdmin, step: 'menu' })}
+                    />
+                  </Row>
 
-              {/* Rotation: everyone in order, the current person ringed */}
-              {ch.rotation.length ? (
-                <Row style={{ gap: 6 }}>
-                  {ch.rotation.map((uid, i) => {
-                    const current = i === ch.rotation_index % ch.rotation.length;
-                    return (
-                      <View
-                        key={uid}
-                        style={{ padding: 2, borderRadius: 20, borderWidth: 2, borderColor: current ? accent : 'transparent', opacity: current ? 1 : 0.55 }}>
-                        <Avatar userId={uid} size={30} />
-                      </View>
-                    );
+                  {/* Rotation: everyone in order, the current person ringed */}
+                  {ch.rotation.length ? (
+                    <Row style={{ gap: 6 }}>
+                      {ch.rotation.map((uid, i) => {
+                        const current = i === ch.rotation_index % ch.rotation.length;
+                        return (
+                          <View
+                            key={uid}
+                            style={{ padding: 2, borderRadius: 20, borderWidth: 2, borderColor: current ? accent : 'transparent', opacity: current ? 1 : 0.55 }}>
+                            <Avatar userId={uid} size={30} />
+                          </View>
+                        );
                   })}
                   <Txt style={{ marginLeft: 4, fontWeight: '600', color: accent, flexShrink: 1 }} numberOfLines={1}>
                     {who ? (mine ? t.chores.yourTurn : t.chores.whoseTurn(nameOf(who))) : ''}
@@ -127,7 +138,24 @@ export default function Chores() {
             </Card>
           </FeatureScope>
         );
-      })}
+          })}
+        </View>
+      ))}
+      <Button title={showHistory ? t.chores.hideHistory : t.chores.showHistory} variant="secondary"
+        onPress={() => setShowHistory(!showHistory)} />
+      {showHistory ? (
+        <Card>
+          {history.isLoading ? <Loading /> : null}
+          {history.error ? <ErrorText message={userMessage(history.error)} /> : null}
+          {history.data?.length === 0 ? <Txt variant="muted">{t.chores.emptyHistory}</Txt> : null}
+          {history.data?.map((entry) => (
+            <View key={entry.id}>
+              <Txt>{entry.chores?.title}</Txt>
+              <Txt variant="small">{nameOf(entry.completed_by)} · {fmt.dateTime(entry.completed_at)}</Txt>
+            </View>
+          ))}
+        </Card>
+      ) : null}
       <ActionSheet
         visible={menu?.step === 'menu'}
         title={menu?.title ?? ''}

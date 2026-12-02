@@ -5,6 +5,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useState } from 'react';
 import { useColorScheme } from 'react-native';
 
+import { HouseholdAlertBanner } from '@/components/HouseholdAlertBanner';
 import { Colors, Display } from '@/constants/theme';
 import { t } from '@/i18n';
 import { AuthProvider, useAuth } from '@/providers/AuthProvider';
@@ -62,6 +63,7 @@ function RootStack() {
       </Stack.Protected>
 
       <Stack.Protected guard={signedIn}>
+        <Stack.Screen name="bli-med/index" options={{ title: t.settings.joinHousehold, presentation: 'modal' }} />
         <Stack.Screen name="bli-med/[kode]" options={{ title: t.join.title, presentation: 'modal' }} />
       </Stack.Protected>
 
@@ -88,6 +90,7 @@ export default function RootLayout() {
         <AuthProvider>
           <HouseholdProvider>
             <RootStack />
+            <HouseholdAlertBanner />
           </HouseholdProvider>
         </AuthProvider>
       </ThemeProvider>

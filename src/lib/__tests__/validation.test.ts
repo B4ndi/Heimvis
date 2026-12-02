@@ -1,4 +1,4 @@
-import { formatCode, schemas } from '../validation';
+import { formatCode, parseInviteInput, schemas } from '../validation';
 
 describe('invite codes', () => {
   it('accepts display and lower-case forms', () => {
@@ -13,6 +13,14 @@ describe('invite codes', () => {
   it('rejects wrong length and injection attempts', () => {
     expect(schemas.inviteCode.safeParse('ABCDE').success).toBe(false);
     expect(schemas.inviteCode.safeParse("'; drop table--").success).toBe(false);
+  });
+  it.each([
+    'k7qxm-3fhra',
+    'https://heimvis.no/bli-med/K7QXM3FHRA?from=share',
+    'Bli med i husstanden!\n\nKode: K7QXM-3FHRA',
+    'You are invited! https://heimvis.no/bli-med/K7QXM3FHRA',
+  ])('accepts a pasted invite from %s', (input) => {
+    expect(parseInviteInput(input)).toMatchObject({ success: true, data: 'K7QXM3FHRA' });
   });
   it('formats codes', () => expect(formatCode('k7qxm3fhra')).toBe('K7QXM-3FHRA'));
 });

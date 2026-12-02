@@ -1,5 +1,6 @@
 // Norwegian (bokmål) UI strings. This file defines the shape every language must follow.
 export const nb = {
+  alerts: { open: 'Åpne', poll: 'Ny avstemning', post: 'Nytt oppslag' },
   appName: 'Heimvis',
   common: {
     save: 'Lagre',
@@ -16,6 +17,7 @@ export const nb = {
     unknown: 'Ukjent',
     close: 'Lukk',
     deletedUser: 'Tidligere beboer',
+    today: 'I dag',
   },
   errors: {
     generic: 'Noe gikk galt. Prøv igjen.',
@@ -54,7 +56,7 @@ export const nb = {
     createTitle: 'Opprett en husstand',
     createPlaceholder: 'F.eks. «Kollektivet i Grünerløkka»',
     joinTitle: 'Har du fått en kode?',
-    joinPlaceholder: 'XXXXX-XXXXX',
+    joinPlaceholder: 'Lim inn koden eller invitasjonen',
     join: 'Fortsett',
     pending: 'Venter på godkjenning fra en admin i husstanden.',
   },
@@ -138,6 +140,7 @@ export const nb = {
     needOptions: 'Legg inn minst to alternativer.',
   },
   shopping: {
+    renameList: 'Gi lista nytt navn',
     newList: 'Ny liste',
     listName: 'Navn på liste',
     itemPlaceholder: 'Legg til vare …',
@@ -215,6 +218,10 @@ export const nb = {
     yourTurn: 'Din tur!',
     due: (d: string) => `Frist ${d}`,
     nextDue: 'Neste frist',
+    upcoming: 'Kommende',
+    showHistory: 'Vis fullførte oppgaver',
+    hideHistory: 'Skjul fullførte oppgaver',
+    emptyHistory: 'Ingen fullførte oppgaver ennå.',
     overdue: 'Forfalt',
     done: 'Ferdig',
     empty: 'Lag en oppgave, så roterer Heimvis hvem som har tur.',
@@ -261,6 +268,7 @@ export const nb = {
     chooseAvatar: 'Velg bilde',
     removeAvatar: 'Fjern bilde',
     household: 'Husstand',
+    joinHousehold: 'Bli med i en husstand',
     switchHousehold: 'Bytt husstand',
     newHousehold: 'Ny husstand / bli med',
     members: 'Beboere',
@@ -276,6 +284,7 @@ export const nb = {
     inviteCreated: 'Del koden. Den vises bare én gang og utløper om 48 timer.',
     copy: 'Kopier',
     share: 'Del',
+    copyCode: 'Kopier kode',
     copied: 'Kopiert',
     shareMessage: (name: string, code: string, link: string) =>
       `Bli med i «${name}» på Heimvis!\n\nKode: ${code}\n${link}`,

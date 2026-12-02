@@ -7,12 +7,12 @@ import { Button, Card, ErrorText, Input, Screen, Txt } from '@/components/ui';
 import { createHousehold, updateDisplayName } from '@/features/households';
 import { t } from '@/i18n';
 import { userMessage } from '@/lib/errors';
-import { schemas } from '@/lib/validation';
+import { parseInviteInput } from '@/lib/validation';
 import { useAuth } from '@/providers/AuthProvider';
 import { supabase } from '@/lib/supabase';
 import { useHousehold } from '@/providers/HouseholdProvider';
 
-export function HouseholdSetup({ standalone = true }: { standalone?: boolean }) {
+export function HouseholdSetup({ standalone = true, joinOnly = false }: { standalone?: boolean; joinOnly?: boolean }) {
   const { signOut, userId } = useAuth();
   const { memberships, setActive, refresh } = useHousehold();
   const [displayName, setDisplayName] = useState('');
@@ -53,7 +53,7 @@ export function HouseholdSetup({ standalone = true }: { standalone?: boolean }) 
 
   async function join() {
     setError(null);
-    const parsed = schemas.inviteCode.safeParse(code);
+    const parsed = parseInviteInput(code);
     if (!parsed.success) return setError(t.errors.invalidCode);
     try {
       if (!(await saveName())) return;
@@ -93,16 +93,17 @@ export function HouseholdSetup({ standalone = true }: { standalone?: boolean }) 
           onChangeText={setCode}
           placeholder={t.onboarding.joinPlaceholder}
           autoCapitalize="characters"
-          maxLength={13}
+          autoCorrect={false}
+          maxLength={2000}
         />
         <Button title={t.onboarding.join} onPress={join} variant="secondary" />
       </Card>
 
-      <Card>
+      {!joinOnly ? <Card>
         <Txt variant="heading">{t.onboarding.createTitle}</Txt>
         <Input value={name} onChangeText={setName} placeholder={t.onboarding.createPlaceholder} maxLength={60} />
         <Button title={t.common.create} onPress={create} loading={busy} disabled={!name.trim()} />
-      </Card>
+      </Card> : null}
 
       <ErrorText message={error} />
       {standalone ? <Button title={t.auth.signOut} variant="ghost" onPress={signOut} /> : null}
