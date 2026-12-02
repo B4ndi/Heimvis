@@ -155,6 +155,9 @@ export const en: Strings = {
     checkedBy: (name: string) => `Bought by ${name}`,
   },
   calendar: {
+    chore: 'Chore',
+    eventCount: (n: number) => n === 1 ? '1 event' : `${n} events`,
+    choreCount: (n: number) => n === 1 ? '1 chore' : `${n} chores`,
     new: 'New event',
     editTitle: 'Edit event',
     title: 'Title',
