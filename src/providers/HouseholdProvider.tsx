@@ -14,7 +14,15 @@ interface Membership extends Member {
   households: Household;
 }
 
+interface HouseholdAlert {
+  householdId: string;
+  id: string;
+  kind: 'poll' | 'post';
+}
+
 interface HouseholdState {
+  alert: HouseholdAlert | null;
+  dismissAlert: () => void;
   memberships: Membership[];
   loading: boolean;
   active: Membership | null;
@@ -33,6 +41,8 @@ const Ctx = createContext<HouseholdState | null>(null);
 export function HouseholdProvider({ children }: { children: ReactNode }) {
   const { userId } = useAuth();
   const qc = useQueryClient();
+  const [alert, setAlert] = useState<HouseholdAlert | null>(null);
+  const dismissAlert = useCallback(() => setAlert(null), []);
   const [activeId, setActiveId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -95,7 +105,17 @@ export function HouseholdProvider({ children }: { children: ReactNode }) {
       if (cancelled) return;
       channel
         .on('broadcast', { event: 'change' }, ({ payload }) => {
-          const table = (payload as { table?: string })?.table;
+          const { table, op, id } = (payload ?? {}) as { table?: string; op?: string; id?: string };
+          if (op === 'INSERT' && id && (table === 'posts' || table === 'polls')) {
+            const author = table === 'posts' ? 'author_id' : 'created_by';
+            void (async () => {
+              const { data, error } = await supabase.from(table).select(author).eq('id', id).eq('household_id', hh).maybeSingle();
+              const row = data as Record<string, string | null> | null;
+              if (!cancelled && !error && row && row[author] !== userId) {
+                setAlert({ householdId: hh, id, kind: table === 'posts' ? 'post' : 'poll' });
+              }
+            })();
+          }
           const keys: Record<string, string[][]> = {
             posts: [['posts', hh]],
             post_reactions: [['posts', hh]],
@@ -117,7 +137,7 @@ export function HouseholdProvider({ children }: { children: ReactNode }) {
       cancelled = true;
       supabase.removeChannel(channel);
     };
-  }, [hh, qc]);
+  }, [hh, qc, userId]);
 
   // Per-user doorbell ("user:<uuid>"): reports and blocks ring only the people
   // allowed to see them, never the whole household.
@@ -146,6 +166,7 @@ export function HouseholdProvider({ children }: { children: ReactNode }) {
   }, [userId, qc]);
 
   const setActive = useCallback((id: string) => {
+    setAlert(null);
     setActiveId(id);
     AsyncStorage.setItem(ACTIVE_KEY, id).catch(() => undefined);
   }, []);
@@ -153,6 +174,8 @@ export function HouseholdProvider({ children }: { children: ReactNode }) {
   const value = useMemo<HouseholdState>(() => {
     const profiles = rosterQ.data?.profiles ?? {};
     return {
+      alert: hh && alert?.householdId === hh ? alert : null,
+      dismissAlert,
       memberships,
       loading: membershipsQ.isLoading || activeId === undefined,
       active,
@@ -170,7 +193,7 @@ export function HouseholdProvider({ children }: { children: ReactNode }) {
         await qc.invalidateQueries({ queryKey: ['roster'] });
       },
     };
-  }, [memberships, membershipsQ.isLoading, activeId, active, setActive, rosterQ.data, userId, qc]);
+  }, [alert, dismissAlert, hh, memberships, membershipsQ.isLoading, activeId, active, setActive, rosterQ.data, userId, qc]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

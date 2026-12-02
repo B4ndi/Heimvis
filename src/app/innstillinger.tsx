@@ -195,6 +195,7 @@ export default function Settings() {
             ) : null}
           </>
         )}
+        <Button title={t.settings.joinHousehold} small variant="secondary" onPress={() => router.push('/bli-med')} />
         <Button title={t.settings.newHousehold} small variant="ghost" onPress={() => router.push('/ny-husstand')} />
       </Card>
 
@@ -311,7 +312,7 @@ export default function Settings() {
                 <Button
                   small
                   variant="secondary"
-                  title={t.settings.copy}
+                  title={t.settings.copyCode}
                   icon="copy-outline"
                   onPress={() => Clipboard.setStringAsync(newCode).then(() => setInfo(t.settings.copied))}
                 />

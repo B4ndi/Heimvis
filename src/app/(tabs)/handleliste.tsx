@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, TextInput, View } from 'react-native';
 
 import { MeButton } from '@/components/MeButton';
-import { Button, Card, Chip, Empty, ErrorText, FeatureHeader, IconButton, Loading, Row, Screen, Txt, useColors, useFeatureColors } from '@/components/ui';
+import { Button, Card, Chip, Empty, ErrorText, FeatureHeader, IconButton, Input, Loading, Row, Screen, Txt, useColors, useFeatureColors } from '@/components/ui';
 import { useShoppingItems, useShoppingLists, useShoppingMutations } from '@/features/shopping';
 import { t } from '@/i18n';
 import { userMessage } from '@/lib/errors';
@@ -23,6 +23,7 @@ export default function Shopping() {
   const m = useShoppingMutations(hh);
   const [text, setText] = useState('');
   const [qty, setQty] = useState('');
+  const [renaming, setRenaming] = useState<{ id: string; name: string } | null>(null);
   const [newList, setNewList] = useState<string | null>(null);
   const [editing, setEditing] = useState<{ id: string; text: string; quantity: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -128,10 +129,30 @@ export default function Shopping() {
 
       {lists.isLoading ? <Loading /> : null}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
-        {lists.data?.map((l) => <Chip key={l.id} label={l.name} selected={l.id === listId} onPress={() => setListId(l.id)} />)}
+        {lists.data?.map((l) => <Chip key={l.id} label={l.name} selected={l.id === listId} onPress={() => { setRenaming(null); setListId(l.id); }} />)}
         <Chip label={`+ ${t.shopping.newList}`} selected={false} onPress={() => setNewList('')} />
       </ScrollView>
 
+      {listId && renaming?.id !== listId ? (
+        <Button title={t.shopping.renameList} small variant="ghost" onPress={() => {
+          const list = lists.data?.find((entry) => entry.id === listId);
+          if (list) setRenaming({ id: list.id, name: list.name });
+        }} />
+      ) : null}
+      {renaming?.id === listId && renaming ? (
+        <Card>
+          <Input label={t.shopping.renameList} value={renaming.name} maxLength={60}
+            onChangeText={(name) => setRenaming({ ...renaming, name })} />
+          <Row>
+            <Button title={t.common.save} small loading={m.renameList.isPending} disabled={!renaming.name.trim()}
+              onPress={() => run(async () => {
+                await m.renameList.mutateAsync(renaming);
+                setRenaming((current) => current?.id === renaming.id ? null : current);
+              })} />
+            <Button title={t.common.cancel} small variant="ghost" onPress={() => setRenaming(null)} />
+          </Row>
+        </Card>
+      ) : null}
       {newList !== null ? (
         <Card>
           <TextInput

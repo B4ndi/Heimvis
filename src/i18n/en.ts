@@ -2,6 +2,7 @@ import type { Strings } from './nb';
 
 // English UI strings. Must have exactly the same shape as nb.ts (enforced by the type).
 export const en: Strings = {
+  alerts: { open: 'Open', poll: 'New poll', post: 'New noticeboard post' },
   appName: 'Heimvis',
   common: {
     save: 'Save',
@@ -18,6 +19,7 @@ export const en: Strings = {
     unknown: 'Unknown',
     close: 'Close',
     deletedUser: 'Former housemate',
+    today: 'Today',
   },
   errors: {
     generic: 'Something went wrong. Please try again.',
@@ -56,7 +58,7 @@ export const en: Strings = {
     createTitle: 'Create a household',
     createPlaceholder: 'E.g. “The flat on Grünerløkka”',
     joinTitle: 'Got a code?',
-    joinPlaceholder: 'XXXXX-XXXXX',
+    joinPlaceholder: 'Paste the code or invitation',
     join: 'Continue',
     pending: 'Waiting for an admin in the household to approve you.',
   },
@@ -140,6 +142,7 @@ export const en: Strings = {
     needOptions: 'Add at least two options.',
   },
   shopping: {
+    renameList: 'Rename list',
     newList: 'New list',
     listName: 'List name',
     itemPlaceholder: 'Add item …',
@@ -217,6 +220,10 @@ export const en: Strings = {
     yourTurn: 'Your turn!',
     due: (d: string) => `Due ${d}`,
     nextDue: 'Next due date',
+    upcoming: 'Upcoming',
+    showHistory: 'Show completed chores',
+    hideHistory: 'Hide completed chores',
+    emptyHistory: 'No completed chores yet.',
     overdue: 'Overdue',
     done: 'Done',
     empty: 'Add a chore and Heimvis rotates whose turn it is.',
@@ -263,6 +270,7 @@ export const en: Strings = {
     chooseAvatar: 'Choose picture',
     removeAvatar: 'Remove picture',
     household: 'Household',
+    joinHousehold: 'Join a household',
     switchHousehold: 'Switch household',
     newHousehold: 'New household / join',
     members: 'Housemates',
@@ -278,6 +286,7 @@ export const en: Strings = {
     inviteCreated: 'Share the code. It is shown only once and expires in 48 hours.',
     copy: 'Copy',
     share: 'Share',
+    copyCode: 'Copy code',
     copied: 'Copied',
     shareMessage: (name: string, code: string, link: string) =>
       `Join “${name}” on Heimvis!\n\nCode: ${code}\n${link}`,
